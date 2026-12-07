@@ -3,14 +3,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "rag": "tsx --env-file=.env premier-rag.ts"
+    "rag": "tsx --env-file=.env premier-rag.ts",
+    "verifier": "tsx --env-file=.env src/outils/verifier-config.ts",
+    "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.128.0",
-    "groq-sdk": "^1.6.0"
+    "groq-sdk": "^1.6.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.3",
+    "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
