@@ -12,6 +12,9 @@ const Schema = z
     GROQ_API_KEY: z.string().optional(),
     JINA_API_KEY: z.string().optional(),
     VOYAGE_API_KEY: z.string().optional(),
+    DATABASE_URL: z
+      .string()
+      .regex(/^postgres(ql)?:\/\//, "attendu : postgres://utilisateur:mot-de-passe@hôte:port/base"),
   })
   .superRefine((env, ctx) => {
     // Chaque fournisseur utilisé doit avoir sa clé

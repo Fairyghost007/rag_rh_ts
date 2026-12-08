@@ -5,14 +5,21 @@
   "scripts": {
     "rag": "tsx --env-file=.env premier-rag.ts",
     "verifier": "tsx --env-file=.env src/outils/verifier-config.ts",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:psql": "docker compose exec db psql -U ghoste -d ghoste",
+    "essai:pgvector": "tsx --env-file=.env src/outils/essai-pgvector.ts"
   },
   "dependencies": {
     "groq-sdk": "^1.6.0",
+    "pg": "^8.23.1",
+    "pgvector": "^0.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
