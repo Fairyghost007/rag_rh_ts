@@ -9,7 +9,8 @@
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
     "db:psql": "docker compose exec db psql -U ghoste -d ghoste",
-    "essai:pgvector": "tsx --env-file=.env src/outils/essai-pgvector.ts"
+    "essai:pgvector": "tsx --env-file=.env src/outils/essai-pgvector.ts",
+    "corpus": "tsx src/outils/inventaire-corpus.ts"
   },
   "dependencies": {
     "groq-sdk": "^1.6.0",
