@@ -12,6 +12,8 @@ const Schema = z
     GROQ_API_KEY: z.string().optional(),
     JINA_API_KEY: z.string().optional(),
     VOYAGE_API_KEY: z.string().optional(),
+    // Taille réduite des vecteurs, si le modèle le permet (Jina v3, Voyage) : à laisser en commentaire sinon
+    EMBEDDING_DIMENSIONS: z.coerce.number().int().positive().optional(),
     DATABASE_URL: z
       .string()
       .regex(/^postgres(ql)?:\/\//, "attendu : postgres://utilisateur:mot-de-passe@hôte:port/base"),
