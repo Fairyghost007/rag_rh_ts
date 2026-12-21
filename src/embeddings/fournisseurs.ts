@@ -29,12 +29,14 @@ async function postEmbeddings(nom: string, url: string, cle: string | undefined,
   return data.map((d) => d.embedding);
 }
 
-// Jina : le paramètre task indique au modèle s'il encode une requête ou un passage
+// Jina : le paramètre task indique au modèle s'il encode une requête ou un passage.
+// Il est propre à jina-embeddings-v3 : les anciens modèles (v2, par exemple) ne le connaissent pas.
 function appelJina(r: Reglages): Embedder {
+  const asymetrique = /v3/.test(r.EMBEDDING_MODEL);
   return (textes, usage) =>
     postEmbeddings("Jina", "https://api.jina.ai/v1/embeddings", r.JINA_API_KEY, {
       model: r.EMBEDDING_MODEL,
-      task: usage === "requete" ? "retrieval.query" : "retrieval.passage",
+      task: asymetrique ? (usage === "requete" ? "retrieval.query" : "retrieval.passage") : undefined,
       dimensions: r.EMBEDDING_DIMENSIONS,
       input: textes,
     });

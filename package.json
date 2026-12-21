@@ -13,7 +13,8 @@
     "corpus": "tsx src/outils/inventaire-corpus.ts",
     "similarite": "tsx --env-file=.env src/outils/essai-similarite.ts",
     "test": "tsx --test",
-    "essai:embeddings": "tsx --env-file=.env src/outils/essai-embeddings.ts"
+    "essai:embeddings": "tsx --env-file=.env src/outils/essai-embeddings.ts",
+    "multilingue": "tsx --env-file=.env src/outils/essai-multilingue.ts"
   },
   "dependencies": {
     "groq-sdk": "^1.6.0",
