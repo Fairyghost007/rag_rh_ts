@@ -14,7 +14,8 @@
     "similarite": "tsx --env-file=.env src/outils/essai-similarite.ts",
     "test": "tsx --test",
     "essai:embeddings": "tsx --env-file=.env src/outils/essai-embeddings.ts",
-    "multilingue": "tsx --env-file=.env src/outils/essai-multilingue.ts"
+    "multilingue": "tsx --env-file=.env src/outils/essai-multilingue.ts",
+    "chercher": "tsx --env-file=.env src/outils/chercher.ts"
   },
   "dependencies": {
     "groq-sdk": "^1.6.0",
