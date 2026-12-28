@@ -30,7 +30,11 @@
     "indexer": "tsx --env-file=.env src/outils/indexer.ts",
     "mesurer:index": "tsx --env-file=.env src/outils/mesurer-index.ts",
     "rechercher": "tsx --env-file=.env src/outils/rechercher.ts",
-    "enregistrer": "tsx --env-file=.env src/outils/enregistrer-exemples.ts"
+    "enregistrer": "tsx --env-file=.env src/outils/enregistrer-exemples.ts",
+    "prompt": "tsx --env-file=.env src/outils/afficher-prompt.ts",
+    "repondre": "tsx --env-file=.env src/outils/repondre.ts",
+    "seuils": "tsx --env-file=.env src/outils/seuils.ts",
+    "serveur": "tsx --env-file=.env src/outils/lancer-serveur.ts"
   },
   "dependencies": {
     "@joplin/turndown-plugin-gfm": "^1.0.73",
