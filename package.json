@@ -11,21 +11,38 @@
     "db:psql": "docker compose exec db psql -U ghoste -d ghoste",
     "essai:pgvector": "tsx --env-file=.env src/outils/essai-pgvector.ts",
     "corpus": "tsx src/outils/inventaire-corpus.ts",
+    "carte": "tsx --env-file=.env src/outils/carte-des-sens.ts",
+    "paires": "tsx --env-file=.env src/outils/paires.ts",
     "similarite": "tsx --env-file=.env src/outils/essai-similarite.ts",
     "test": "tsx --test",
     "essai:embeddings": "tsx --env-file=.env src/outils/essai-embeddings.ts",
     "multilingue": "tsx --env-file=.env src/outils/essai-multilingue.ts",
-    "chercher": "tsx --env-file=.env src/outils/chercher.ts"
+    "chercher": "tsx --env-file=.env src/outils/chercher.ts",
+    "extraire": "tsx src/outils/extraire.ts",
+    "pdf:brut": "tsx src/outils/pdf-brut.ts",
+    "tickets": "tsx src/outils/tickets.ts",
+    "documents": "tsx src/outils/documents.ts",
+    "metadonnees": "tsx src/outils/metadonnees.ts",
+    "ingest": "tsx src/outils/ingest.ts",
+    "decouper": "tsx --env-file=.env src/outils/decouper.ts",
+    "contextualiser": "tsx --env-file=.env src/outils/contextualiser.ts",
+    "comparer": "tsx --env-file=.env src/outils/comparer.ts"
   },
   "dependencies": {
+    "@joplin/turndown-plugin-gfm": "^1.0.73",
+    "cheerio": "^1.2.0",
     "groq-sdk": "^1.6.0",
     "pg": "^8.23.1",
     "pgvector": "^0.3.1",
+    "turndown": "^7.2.5",
+    "unpdf": "^3.1.0",
+    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
+    "@types/turndown": "^5.0.6",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

@@ -38,7 +38,7 @@ const modeles = noms.map((nom) => {
 });
 
 for (const { nom, fournisseur, modele } of modeles) {
-  const vectoriser = creerEmbedder({ ...config, EMBEDDING_PROVIDER: fournisseur, EMBEDDING_MODEL: modele, EMBEDDING_DIMENSIONS: undefined });
+  const vectoriser = creerEmbedder({ ...config, EMBEDDING_PROVIDER: fournisseur, EMBEDDING_MODEL: modele });
 
   const vecteurs = await vectoriser(passages.map((p) => p.texte), "document");
   const vQuestions = await vectoriser(questions.map((q) => q.texte), "requete");

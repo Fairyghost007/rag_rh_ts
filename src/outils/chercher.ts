@@ -20,7 +20,7 @@ const duree = (debut: number) => `${(performance.now() - debut).toFixed(1)} ms`;
 
 // 1. Indexer la FAQ : un passage par question-réponse, avec un cache de vecteurs propre au modèle
 const passages = (await chargerFaq()).map((e) => ({ id: e.id, texte: `${e.question}\n${e.reponse}` }));
-const modele = [config.EMBEDDING_PROVIDER, config.EMBEDDING_MODEL, config.EMBEDDING_DIMENSIONS].filter(Boolean).join("-");
+const modele = [config.EMBEDDING_PROVIDER, config.EMBEDDING_MODEL].join("-");
 const fichierCache = `.cache/embeddings/${modele.replace(/[^\w.-]+/g, "_")}.json`;
 let debut = performance.now();
 const index = await indexer(passages, vectoriser, fichierCache);

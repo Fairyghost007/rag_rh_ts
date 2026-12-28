@@ -3,6 +3,7 @@
 import Groq from "groq-sdk";
 import { config } from "../config.ts";
 import { pool } from "../db.ts";
+import { vectoriser } from "../embeddings/fournisseurs.ts";
 
 async function verifier(nom: string, test: () => Promise<string>) {
   try {
@@ -14,22 +15,10 @@ async function verifier(nom: string, test: () => Promise<string>) {
 }
 
 // Calcule le vecteur d'un court texte avec le fournisseur d'embeddings configuré
+// On passe par le même chemin que l'indexation (tâche « document », reprises) : la dimension affichée est la vraie
 async function vecteurDeTest(): Promise<number[]> {
-  // Jina et Voyage s'appellent tous les deux en HTTP, avec un corps presque identique
-  const jina = config.EMBEDDING_PROVIDER === "jina";
-  const url = jina
-    ? "https://api.jina.ai/v1/embeddings"
-    : "https://api.voyageai.com/v1/embeddings";
-  const cle = jina ? config.JINA_API_KEY : config.VOYAGE_API_KEY;
-
-  const reponse = await fetch(url, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: config.EMBEDDING_MODEL, input: ["test"] }),
-  });
-  if (!reponse.ok) throw new Error(`HTTP ${reponse.status} : ${await reponse.text()}`);
-  const donnees = (await reponse.json()) as { data: { embedding: number[] }[] };
-  return donnees.data[0].embedding;
+  const [vecteur] = await vectoriser(["test"], "document");
+  return vecteur;
 }
 
 const presence = (cle?: string) => (cle ? "présente" : "absente");

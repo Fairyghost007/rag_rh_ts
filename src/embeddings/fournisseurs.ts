@@ -9,7 +9,7 @@ export type Usage = "requete" | "document";
 export type Embedder = (textes: string[], usage: Usage) => Promise<number[][]>;
 export type Reglages = Pick<
   Config,
-  "EMBEDDING_PROVIDER" | "EMBEDDING_MODEL" | "EMBEDDING_DIMENSIONS" | "JINA_API_KEY" | "VOYAGE_API_KEY"
+  "EMBEDDING_PROVIDER" | "EMBEDDING_MODEL" | "JINA_API_KEY" | "VOYAGE_API_KEY"
 >;
 
 const TAILLE_LOT = 32; // textes envoyés par appel
@@ -37,7 +37,6 @@ function appelJina(r: Reglages): Embedder {
     postEmbeddings("Jina", "https://api.jina.ai/v1/embeddings", r.JINA_API_KEY, {
       model: r.EMBEDDING_MODEL,
       task: asymetrique ? (usage === "requete" ? "retrieval.query" : "retrieval.passage") : undefined,
-      dimensions: r.EMBEDDING_DIMENSIONS,
       input: textes,
     });
 }
@@ -49,7 +48,6 @@ function appelVoyage(r: Reglages): Embedder {
       model: r.EMBEDDING_MODEL,
       input: textes,
       input_type: usage === "requete" ? "query" : "document",
-      output_dimension: r.EMBEDDING_DIMENSIONS,
     });
 }
 

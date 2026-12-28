@@ -1,3 +1,5 @@
 node_modules/
 .env
+carte-des-sens.svg
 .cache/
+donnees/
