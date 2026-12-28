@@ -9,7 +9,8 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 - [x] **Chapitre 3 — Embeddings et similarité** — `jina-embeddings-v3` en 1024 dimensions natives, recherche en mémoire, paires et carte des sens
 - [x] **Chapitre 4 — Ingestion des documents** — PDF/HTML/Markdown/JSON, métadonnées YAML/meta, dédoublonnage, pipeline (`donnees/documents.jsonl`, 127 documents identiques dans les deux langages)
 - [x] **Chapitre 5 — Découpage des documents** — structurel, taille fixe, sémantique, parent-enfant, fenêtre de phrases, contextualisation par Groq (`donnees/chunks.jsonl`, 449 chunks identiques)
-- [ ] **Chapitre 6 — Base vectorielle et indexation**
+- [x] **Chapitre 6 — Base vectorielle et indexation** — schéma pgvector, HNSW, indexation incrémentale et filtres (`date_fin` pour les versions en vigueur), banc d'essai HNSW/IVFFlat
+- [ ] **Chapitre 7 — Générer une réponse sourcée**
 - [ ] **Chapitre 7 — Générer une réponse sourcée**
 - [ ] **Chapitre 8 — Évaluer un système RAG**
 - [ ] **Chapitre 9 — Améliorer la récupération**
@@ -28,6 +29,7 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 | 3 | 13 | 13 |
 | 4 | 37 | 37 |
 | 5 | 53 | 54 (dont 1 test de parité avec le corpus TS) |
+| 6 | 72 | 73 (recherche testée sur PostgreSQL, pas PGlite) |
 
 ## Adaptations par rapport au cours
 
@@ -36,6 +38,7 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 - **Estimation des tokens** `ceil(longueur / 4)` dans les deux langages (pas de tokenizer local).
 - **Deux bases indépendantes** : PostgreSQL/pgvector sur `5433` (TypeScript, `ghoste`) et `5436` (Python, `ghoste`), pour pouvoir tourner en même temps.
 - **Python** : `pdfplumber`, `beautifulsoup4` + `markdownify`, PyYAML, Pydantic, Groq SDK, `unittest` ; segmentation en phrases par règles proches d'`Intl.Segmenter` (133 phrases sur `POL-NF-01`, identique à TypeScript).
+- **Chapitre 6** : les tests TypeScript utilisent PGlite (PostgreSQL dans le processus, sans Docker) ; les tests Python utilisent un schéma isolé dans la base PostgreSQL du projet (`docker compose up -d --wait`), car PGlite n'existe pas en Python. `test/exemples/recherche.json` est commun aux deux projets, généré avec Jina `jina-embeddings-v3`.
 
 ## Points à trancher aux chapitres suivants
 
