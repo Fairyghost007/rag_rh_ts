@@ -1,0 +1,596 @@
+{
+  "date": "2026-12-29",
+  "juge": "groq openai/gpt-oss-20b + qwen/qwen3.8-27b",
+  "consignes": "b3612f0f76f3",
+  "reponses": "eval/resultats/2026-12-28/reponses.json",
+  "jugements": [
+    {
+      "id": "Q01",
+      "empreinte": "9ad513b4f901",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse fournit correctement le chiffre de trois jours par semaine depuis le 1er mars 2026, sur accord du manager, sans contredire la référence. Les informations supplémentaires ne sont pas erronées."
+    },
+    {
+      "id": "Q01",
+      "empreinte": "9ad513b4f901",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations factuelles (limite de jours, date d’entrée en vigueur, nécessité d’accord manager, obligation de déclaration hebdomadaire) sont présentes ou déductibles directement des passages fournis."
+    },
+    {
+      "id": "Q01",
+      "empreinte": "9ad513b4f901",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse indique clairement que l’on peut télétravailler jusqu’à trois jours par semaine, répondant ainsi à la question posée."
+    },
+    {
+      "id": "Q02",
+      "empreinte": "9556c5916790",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse indique correctement que le maximum est de 2 jours par semaine, sans contredire la référence."
+    },
+    {
+      "id": "Q02",
+      "empreinte": "9556c5916790",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "La réponse indique que le salarié peut télétravailler au maximum 2 jours par semaine, ce qui est exactement ce que stipule le passage 1."
+    },
+    {
+      "id": "Q02",
+      "empreinte": "9556c5916790",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse indique clairement que le salarié peut télétravailler 2 jours par semaine, répondant ainsi à la question posée."
+    },
+    {
+      "id": "Q03",
+      "empreinte": "08e12538e385",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse indique correctement que l’on peut télétravailler jusqu’à trois jours par semaine depuis le 1er mars 2026, sur accord du manager, sans contredire la référence."
+    },
+    {
+      "id": "Q03",
+      "empreinte": "08e12538e385",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations factuelles (nombre de jours, date d’entrée en vigueur, obligation d’un jour de présence commun, déclaration hebdomadaire dans l’espace RH) sont présentes ou déductibles directement des passages fournis."
+    },
+    {
+      "id": "Q03",
+      "empreinte": "08e12538e385",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse indique clairement que l’on peut télétravailler jusqu’à trois jours par semaine, répondant ainsi à la question posée."
+    },
+    {
+      "id": "Q04",
+      "empreinte": "387aae18876e",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse indique correctement le plafond de 45 € par personne, boissons comprises, sans ajouter d’information incorrecte."
+    },
+    {
+      "id": "Q04",
+      "empreinte": "387aae18876e",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Le plafond de 45 € par personne à Paris, boissons comprises, est explicitement mentionné dans les passages 1, 2 et 3."
+    },
+    {
+      "id": "Q04",
+      "empreinte": "387aae18876e",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse indique clairement le plafond de 45 € par personne pour un repas avec un client à Paris, répondant ainsi à la question posée."
+    },
+    {
+      "id": "Q05",
+      "empreinte": "b3ee2b30b314",
+      "critere": "exactitude",
+      "verdict": false,
+      "raison": "La réponse de l’assistant indique un plafond de 35 € par personne, alors que la référence précise qu’à l’étranger la politique de notes de frais ne s’applique pas et que le repas est remboursé aux frais réels avec l’accord du manager."
+    },
+    {
+      "id": "Q05",
+      "empreinte": "b3ee2b30b314",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Le plafond de 35 € par personne, boissons comprises, pour un repas avec un client hors Paris est bien indiqué dans les passages 1, 2 et 3."
+    },
+    {
+      "id": "Q05",
+      "empreinte": "b3ee2b30b314",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse fournit le plafond exact demandé pour un repas avec un client à Berlin."
+    },
+    {
+      "id": "Q06",
+      "empreinte": "dd8cbcdb4104",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse fournit les informations essentielles : le code EMA, la durée de 3 jours par an par enfant de moins de 16 ans, le paiement à 100 %, la notification du manager le jour même et la remise du certificat médical sous 48 heures."
+    },
+    {
+      "id": "Q06",
+      "empreinte": "dd8cbcdb4104",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations factuelles (code EMA, délai de 48h pour le certificat, notification au manager le jour même, 3 jours par an rémunérés à 100 %) sont présentes ou déduites directement des passages fournis."
+    },
+    {
+      "id": "Q06",
+      "empreinte": "dd8cbcdb4104",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse indique clairement le code d’absence à poser (EMA), la procédure de justificatif et l’information à transmettre au manager, répondant ainsi à la question posée."
+    },
+    {
+      "id": "Q07",
+      "empreinte": "40438c902a32",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse fournit le nombre de jours (cinq jours ouvrés), la période (semaine avant ou après la cérémonie), le code (EVF) et la nécessité de l’acte de mariage, sans ajouter d’information incorrecte."
+    },
+    {
+      "id": "Q07",
+      "empreinte": "40438c902a32",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations factuelles (5 jours ouvrés, prise dans la semaine qui précède ou suit la cérémonie, code EVF, justificatif acte de mariage) sont présentes dans les passages fournis."
+    },
+    {
+      "id": "Q07",
+      "empreinte": "40438c902a32",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse indique clairement que cinq jours ouvrés de congé sont accordés pour le mariage, répondant ainsi à la question posée."
+    },
+    {
+      "id": "Q09",
+      "empreinte": "00f2f8d18cd0",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse contient les informations essentielles de la référence (remboursement de 60%, dépôt du justificatif dans l'espace RH rubrique 'Mes documents', et paiement via le bulletin de paie) sans les contredire. Les détails supplémentaires (fréquence annuelle, gestion des changements) ne sont pas des erreurs par rapport à la référence."
+    },
+    {
+      "id": "Q09",
+      "empreinte": "00f2f8d18cd0",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations de la réponse (dépôt du justificatif dans l'espace RH rubrique 'Mes documents', fréquence annuelle en janvier ou à la souscription, remboursement de 60% mensuel, et procédure de changement/résiliation via ticket 'Transport') sont explicitement mentionnées dans les passages 2, 3 et 4."
+    },
+    {
+      "id": "Q09",
+      "empreinte": "00f2f8d18cd0",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse détaille les étapes concrètes pour obtenir le remboursement (dépôt du justificatif, mécanisme de prise en charge, gestion des modifications), ce qui répond directement à la demande du salarié sur la procédure à suivre."
+    },
+    {
+      "id": "Q10",
+      "empreinte": "69645c2340be",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse confirme correctement que le télétravail depuis l'étranger (Portugal) n'est pas autorisé et qu'il faut poser des congés, ce qui correspond aux informations essentielles de la référence sans la contredire."
+    },
+    {
+      "id": "Q10",
+      "empreinte": "69645c2340be",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "La réponse confirme l'interdiction du télétravail depuis l'étranger (Portugal) et la nécessité de poser des congés, informations présentes dans les passages 1 et 2. Elle mentionne également le guide pratique POL-TTG-01, cité dans les passages 5 et 7."
+    },
+    {
+      "id": "Q10",
+      "empreinte": "69645c2340be",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse traite directement de la possibilité de télétravailler depuis le Portugal en été en indiquant que ce n'est pas autorisé, ce qui répond intégralement à la question posée."
+    },
+    {
+      "id": "Q11",
+      "empreinte": "b6cb7a9427fb",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse mentionne le montant exact de 150 € brut pour une semaine complète et précise que les interventions sont payées en plus, ce qui correspond aux informations essentielles de la référence sans les contredire."
+    },
+    {
+      "id": "Q11",
+      "empreinte": "b6cb7a9427fb",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations factuelles de la réponse (montant de 150 € brut, conditions de majoration de 50% et 100%, périodes correspondantes) sont présentes dans les passages 2 et 3. Les renvois vers l'espace RH ou le manager sont des formules de renvoi sans contenu factuel à vérifier."
+    },
+    {
+      "id": "Q11",
+      "empreinte": "b6cb7a9427fb",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse traite directement de la rémunération d'une semaine d'astreinte en détaillant l'indemnité forfaitaire et les majorations pour interventions, ce qui couvre l'intégralité de la question posée."
+    },
+    {
+      "id": "Q12",
+      "empreinte": "ff9a0de3a17a",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse mentionne le bon formulaire (NDF-03), le délai (30 jours) et la nécessité des justificatifs, ce qui correspond aux informations essentielles de la référence sans contradiction."
+    },
+    {
+      "id": "Q12",
+      "empreinte": "ff9a0de3a17a",
+      "critere": "fidelite",
+      "verdict": false,
+      "raison": "La réponse affirme que le formulaire est disponible dans l'espace RH, mais les passages indiquent qu'il se trouve dans l'outil de notes de frais (passages 1, 2, 3) et ne mentionnent pas l'espace RH pour l'accès au formulaire (l'espace RH n'est cité que pour les avances sur frais dans le passage 5)."
+    },
+    {
+      "id": "Q12",
+      "empreinte": "ff9a0de3a17a",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse identifie explicitement le formulaire demandé (NDF-03) et fournit des informations complémentaires sur son utilisation, répondant ainsi directement à la question posée."
+    },
+    {
+      "id": "Q13",
+      "empreinte": "20ed82419cce",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse fournit le chiffre exact (10 jours) et la condition principale (temps plein en forfait jours) ainsi que la date limite, sans contredire la référence. L'ajout de détails sur le temps partiel ou le forfait heures est cohérent avec l'information de référence selon laquelle les salariés en heures n'en ont pas."
+    },
+    {
+      "id": "Q13",
+      "empreinte": "20ed82419cce",
+      "critere": "fidelite",
+      "verdict": false,
+      "raison": "La réponse affirme que le nombre de RTT est calculé au prorata pour les salariés en forfait heures, alors que le passage 1 indique explicitement que les salariés en heures n'ont pas de jours de RTT."
+    },
+    {
+      "id": "Q13",
+      "empreinte": "20ed82419cce",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse traite directement de la question en précisant le nombre de jours de RTT (10 jours) et les conditions applicables (temps plein, temps partiel, forfait heures), couvrant ainsi l'intégralité de la demande sans s'en écarter."
+    },
+    {
+      "id": "Q14",
+      "empreinte": "6cd9dad68ab4",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse indique l'heure exacte de 9h30, ce qui correspond à l'information essentielle de la référence, sans contredire les autres détails."
+    },
+    {
+      "id": "Q14",
+      "empreinte": "6cd9dad68ab4",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "L'information selon laquelle le nouvel arrivant doit se présenter à 9 h 30 le premier jour figure explicitement dans le passage 2."
+    },
+    {
+      "id": "Q14",
+      "empreinte": "6cd9dad68ab4",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse fournit directement l'heure d'arrivée demandée pour le premier jour, traitant ainsi l'intégralité de la question sans s'en écarter."
+    },
+    {
+      "id": "Q15",
+      "empreinte": "ea5eafa7cd3e",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse contient toutes les informations essentielles de la référence (durée de 1 à 6 mois, code CSS, délai de 2 mois, validation manager et RH) sans les contredire. Les détails supplémentaires sur la suspension du contrat et la mutuelle ne sont pas des erreurs par rapport à la question posée."
+    },
+    {
+      "id": "Q15",
+      "empreinte": "ea5eafa7cd3e",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations factuelles de la réponse (durée, code, délai, lieu de demande, validateurs, suspension du contrat, absence de salaire, procédure pour la mutuelle) sont explicitement présentes dans les passages 1 et 2."
+    },
+    {
+      "id": "Q15",
+      "empreinte": "ea5eafa7cd3e",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse traite directement la question de la possibilité de prendre un congé sans solde en fournissant les conditions, la durée et la procédure associée."
+    },
+    {
+      "id": "Q16",
+      "empreinte": "4b2093dfca1a",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse contient les deux informations essentielles : le montant journalier de 2,50 € et la limite mensuelle de 30 €. L'absence de la précision sur le versement avec la paie du mois suivant est un détail secondaire qui ne constitue pas une erreur."
+    },
+    {
+      "id": "Q16",
+      "empreinte": "4b2093dfca1a",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "L'information concernant le montant de l'indemnité (2,50 € par jour) et le plafond (30 € par mois) est explicitement mentionnée dans les passages 1, 2, 3, 4, 5 et 6."
+    },
+    {
+      "id": "Q16",
+      "empreinte": "4b2093dfca1a",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse fournit directement le montant de l'indemnité de télétravail demandé par le salarié, en précisant le taux journalier et la limite mensuelle."
+    },
+    {
+      "id": "Q17",
+      "empreinte": "56e9504d4fdd",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse fournit le taux exact (0,636 €) pour l'exemple donné (5 CV, < 5000 km), mentionne la dépendance à la puissance fiscale et à la distance, et inclut la condition essentielle de l'accord préalable du manager, sans contredire la référence."
+    },
+    {
+      "id": "Q17",
+      "empreinte": "56e9504d4fdd",
+      "critere": "fidelite",
+      "verdict": false,
+      "raison": "La réponse mentionne que la note de frais doit être soumise via l'espace RH, mais les passages indiquent uniquement de la joindre à la note (passage 1 et 3) et ne précisent pas le canal de soumission (l'espace RH est mentionné dans les passages 5 et 6 uniquement pour le forfait mobilités durables, pas pour les notes de frais voiture)."
+    },
+    {
+      "id": "Q17",
+      "empreinte": "56e9504d4fdd",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse traite directement de la question en expliquant que le montant dépend de la puissance fiscale et des kilomètres, en fournissant un exemple chiffré et en précisant la procédure de remboursement."
+    },
+    {
+      "id": "Q18",
+      "empreinte": "c3cd5098043d",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse confirme l'existence de l'aide (forfait mobilités durables) et le montant exact (300 € par an) pour le vélo, ce qui correspond aux informations essentielles de la référence. Les détails supplémentaires (procédure, dates) ne contredisent pas la référence."
+    },
+    {
+      "id": "Q18",
+      "empreinte": "c3cd5098043d",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations factuelles de la réponse (montant de 300 €, modes de transport, procédure via ticket Transport dans l'espace RH, documents requis, date limite du 15 décembre et versement avec la paie du mois suivant) sont explicitement mentionnées dans les passages 2 et 3."
+    },
+    {
+      "id": "Q18",
+      "empreinte": "c3cd5098043d",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse traite directement de l'existence d'une aide pour le vélo en détaillant le forfait mobilités durables et les conditions d'éligibilité spécifiques aux trajets à vélo."
+    },
+    {
+      "id": "Q19",
+      "empreinte": "40ff4925c57b",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse confirme le droit de ne pas répondre entre 20h et 8h ainsi que le week-end, avec l'exception de l'astreinte, ce qui correspond exactement aux informations essentielles de la référence."
+    },
+    {
+      "id": "Q19",
+      "empreinte": "40ff4925c57b",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations factuelles de la réponse (plages horaires, exception d'astreinte, application au télétravail, rôle des managers, démarches en cas de sollicitations répétées) sont directement présentes dans les passages fournis."
+    },
+    {
+      "id": "Q19",
+      "empreinte": "40ff4925c57b",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse traite directement de la question en confirmant le droit de ne pas répondre aux e-mails le soir (entre 20h et 8h) et en précisant les conditions et démarches associées."
+    },
+    {
+      "id": "Q20",
+      "empreinte": "1607ee6ad338",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse identifie correctement le 11 novembre comme jour férié chômé et mentionne que la Toussaint tombe un dimanche, ce qui correspond aux informations essentielles de la référence sans contradiction."
+    },
+    {
+      "id": "Q20",
+      "empreinte": "1607ee6ad338",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Les dates, jours de la semaine et statuts des jours fériés de novembre 2026 (1er novembre dimanche, 11 novembre mercredi) correspondent exactement aux informations du tableau dans le passage 1."
+    },
+    {
+      "id": "Q20",
+      "empreinte": "1607ee6ad338",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse liste explicitement les jours fériés de novembre 2026, ce qui correspond exactement à la question posée."
+    },
+    {
+      "id": "Q21",
+      "empreinte": "fa75c5ed07ba",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse contient les informations essentielles de la référence (dépendance au statut/classification, convention Syntec, contrat, ticket RH) et n'apporte aucune contradiction, bien qu'elle ajoute des détails procéduraux non présents dans la référence."
+    },
+    {
+      "id": "Q21",
+      "empreinte": "fa75c5ed07ba",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Toutes les informations contenues dans la réponse (dépendance du préavis au statut/classification, référence à la convention Syntec et au contrat, modalités d'envoi de la lettre, conseil de l'entretien oral, et procédure en cas de doute) sont directement extraites des passages 1 et 2."
+    },
+    {
+      "id": "Q21",
+      "empreinte": "fa75c5ed07ba",
+      "critere": "pertinence",
+      "verdict": false,
+      "raison": "La réponse explique que la durée du préavis dépend du statut et de la classification, et renvoie vers le contrat ou un ticket RH pour obtenir la durée exacte, sans donner de chiffre précis. Elle traite donc la question en indiquant comment déterminer la réponse, mais ne fournit pas directement la durée demandée."
+    },
+    {
+      "id": "Q22",
+      "empreinte": "c6299e3b4c4b",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse contient toutes les informations essentielles de la référence (ne pas cliquer/ouvrir, signaler au support via ticket ou poste 4012, prévenir immédiatement en cas de clic) sans les contredire."
+    },
+    {
+      "id": "Q22",
+      "empreinte": "c6299e3b4c4b",
+      "critere": "fidelite",
+      "verdict": false,
+      "raison": "La réponse mentionne la création d'un ticket dans l'espace RH avec la catégorie « Sécurité informatique », mais le passage 6 indique uniquement que les questions RH passent par un ticket dans l'espace RH et renvoie vers un tableau (non fourni) pour les autres interlocuteurs, sans mentionner cette catégorie spécifique pour la sécurité informatique (qui relève du support informatique selon le passage 1)."
+    },
+    {
+      "id": "Q22",
+      "empreinte": "c6299e3b4c4b",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse détaille les actions à entreprendre (ne pas cliquer, signaler au support, créer un ticket) en cas de réception d'un e-mail suspect, ce qui correspond exactement à la question posée."
+    },
+    {
+      "id": "Q23",
+      "empreinte": "bf176ffd07bb",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse fournit le montant exact de 60 € par jour et mentionne l'absence de justificatif, ce qui correspond aux informations essentielles de la référence. L'omission de la majoration pour les villes chères est considérée comme un détail secondaire non bloquant selon les consignes."
+    },
+    {
+      "id": "Q23",
+      "empreinte": "bf176ffd07bb",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Le per diem de 60 € pour l'Allemagne (zone Europe), l'application à chaque jour calendaire y compris départ/retour, et l'absence de justificatifs requis sont tous explicitement mentionnés dans le passage 1."
+    },
+    {
+      "id": "Q23",
+      "empreinte": "bf176ffd07bb",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse fournit directement le montant de l'indemnité journalière pour l'Allemagne et précise les conditions d'application, ce qui répond entièrement à la question posée."
+    },
+    {
+      "id": "Q24",
+      "empreinte": "516e49431a84",
+      "critere": "exactitude",
+      "verdict": false,
+      "raison": "La réponse de référence précise des horaires obligatoires (10h-12h, 14h-16h) et des plages de flexibilité (8h-10h, 16h-19h) pour les salariés en heures, informations essentielles absentes de la réponse de l'assistant qui se contente de mentionner des horaires variables sans donner les créneaux imposés."
+    },
+    {
+      "id": "Q24",
+      "empreinte": "516e49431a84",
+      "critere": "fidelite",
+      "verdict": false,
+      "raison": "La réponse affirme que les règles sont en vigueur depuis le 1er septembre 2025, mais le passage 1 (qui décrit les régimes) ne mentionne aucune date d'entrée en vigueur ; cette date figure uniquement dans le passage 3 concernant les astreintes (POL-AS-01), et non dans la politique temps de travail (POL-HO-01) citée dans la réponse."
+    },
+    {
+      "id": "Q24",
+      "empreinte": "516e49431a84",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse détaille les deux régimes d'horaires applicables chez Kalyo (forfait jours et 35h), ce qui répond directement et entièrement à la question sur les horaires de travail."
+    },
+    {
+      "id": "Q25",
+      "empreinte": "081b6b74d1d1",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse contient l'information essentielle (délai de deux jours ouvrés avant l'entretien) et le lieu (espace RH), sans contredire la référence."
+    },
+    {
+      "id": "Q25",
+      "empreinte": "081b6b74d1d1",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "La réponse indique qu'il faut compléter l'auto-évaluation dans l'espace RH au plus tard deux jours ouvrés avant l'entretien, ce qui correspond exactement aux informations contenues dans le passage 2."
+    },
+    {
+      "id": "Q25",
+      "empreinte": "081b6b74d1d1",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse précise le délai à respecter (deux jours ouvrés avant l'entretien) pour compléter l'auto-évaluation, ce qui répond directement à la question sur la date limite."
+    },
+    {
+      "id": "Q26",
+      "empreinte": "c56420865c9d",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse contient les informations essentielles de la référence : maintien à 100% après un an d'ancienneté, durée de 90 jours sur 12 mois, et relais de la prévoyance au-delà. L'ajout concernant la période avant un an d'ancienneté est cohérent et ne contredit pas la référence."
+    },
+    {
+      "id": "Q26",
+      "empreinte": "c56420865c9d",
+      "critere": "fidelite",
+      "verdict": true,
+      "raison": "Les informations concernant le maintien de salaire à 100% après un an d'ancienneté, la limite de 90 jours sur douze mois consécutifs, le relais du contrat de prévoyance et les règles applicables avant un an d'ancienneté figurent toutes explicitement dans le passage 2."
+    },
+    {
+      "id": "Q26",
+      "empreinte": "c56420865c9d",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse traite directement la question en précisant la durée du maintien de salaire (90 jours) et les conditions (ancienneté), ce qui couvre l'intégralité de la demande du salarié."
+    },
+    {
+      "id": "Q27",
+      "empreinte": "26f930da59ee",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse confirme correctement que le salaire est maintenu pour une formation du plan de formation, ce qui correspond à l'information essentielle de la référence. Les détails supplémentaires sur les délais et les procédures ne contredisent pas la référence."
+    },
+    {
+      "id": "Q27",
+      "empreinte": "26f930da59ee",
+      "critere": "fidelite",
+      "verdict": false,
+      "raison": "La réponse affirme qu'aucun autre formulaire n'est requis, ce qui n'est pas mentionné dans les passages (le passage 5 mentionne un formulaire NDF-03 pour les frais de déplacement, mais ne dit pas qu'aucun formulaire n'est requis pour la demande de formation elle-même, et le passage 1 ne contient pas cette information)."
+    },
+    {
+      "id": "Q27",
+      "empreinte": "26f930da59ee",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse confirme explicitement que le salaire est maintenu pendant la formation, ce qui répond directement à la question posée sur la rémunération."
+    },
+    {
+      "id": "Q29",
+      "empreinte": "ec38b0a2a85a",
+      "critere": "exactitude",
+      "verdict": true,
+      "raison": "La réponse contient les informations essentielles : le remboursement est de 60% du prix et, étant donné le taux de 40% (inférieur au mi-temps), il est calculé au prorata des heures travaillées, ce qui correspond exactement à la référence."
+    },
+    {
+      "id": "Q29",
+      "empreinte": "ec38b0a2a85a",
+      "critere": "fidelite",
+      "verdict": false,
+      "raison": "La réponse mentionne que le salarié travaille à 40 %, une information factuelle spécifique qui ne figure dans aucun des passages fournis (les passages indiquent seulement la règle générale pour les temps partiels en dessous du mi-temps, sans mentionner le taux de 40 %)."
+    },
+    {
+      "id": "Q29",
+      "empreinte": "ec38b0a2a85a",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse explique le calcul du remboursement en tenant compte du taux de 40 % (ajustement au prorata) et détaille la méthode de prise en charge, ce qui répond directement à la question posée."
+    },
+    {
+      "id": "Q30",
+      "empreinte": "913da6bbd4fb",
+      "critere": "exactitude",
+      "verdict": false,
+      "raison": "La réponse de référence indique que la prise en charge dépend de l'origine de la décision (Kalyo ou l'employé), tandis que la réponse de l'assistant affirme catégoriquement que le déménagement est à la charge de l'employé, ce qui contredit la référence dans le cas où la décision viendrait de Kalyo."
+    },
+    {
+      "id": "Q30",
+      "empreinte": "913da6bbd4fb",
+      "critere": "fidelite",
+      "verdict": false,
+      "raison": "La réponse affirme qu'aucune démarche administrative supplémentaire n'est requise et qu'il suffit d'informer le manager et le service RH, mais les passages ne mentionnent aucune procédure spécifique pour mettre fin à la mobilité (seulement les conséquences sur le poste et les frais), rendant cette information non vérifiable dans le texte fourni."
+    },
+    {
+      "id": "Q30",
+      "empreinte": "913da6bbd4fb",
+      "critere": "pertinence",
+      "verdict": true,
+      "raison": "La réponse traite directement de la question en précisant que les frais de déménagement sont à la charge du salarié en cas de retour pendant la période probatoire."
+    }
+  ]
+}

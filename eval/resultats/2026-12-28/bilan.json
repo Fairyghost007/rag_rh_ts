@@ -1,0 +1,875 @@
+{
+  "configuration": {
+    "date": "2026-12-28",
+    "jeu": "3f3404ebcbdc",
+    "llm": "groq openai/gpt-oss-120b",
+    "embeddings": "jina jina-embeddings-v3",
+    "prompt": "v1 59f13e1e",
+    "k": 8,
+    "budget": 1500,
+    "juge": "groq openai/gpt-oss-20b + qwen/qwen3.8-27b",
+    "consignes": "b3612f0f76f3"
+  },
+  "recuperation": {
+    "n": 30,
+    "succes": 0.9333333333333333,
+    "rappel": 0.875,
+    "precision": 0.2916666666666667,
+    "rangReciproque": 0.9166666666666666,
+    "ndcg": 0.8734502678608123
+  },
+  "generation": {
+    "fidelite": {
+      "oui": 20,
+      "n": 28
+    },
+    "pertinence": {
+      "oui": 27,
+      "n": 28
+    },
+    "exactitude": {
+      "oui": 25,
+      "n": 28
+    }
+  },
+  "citations": {
+    "rappel": 0.7385204081632651,
+    "precision": 0.9255952380952381,
+    "sourceAttendue": {
+      "oui": 26,
+      "n": 28
+    }
+  },
+  "abstention": {
+    "justes": 25,
+    "fausses": 3,
+    "abstentionsATort": 2,
+    "reponsesATort": 0,
+    "abstentionsJustes": 10,
+    "tauxReponsesATort": 0,
+    "tauxAbstentionsATort": 0.06666666666666667,
+    "couverture": 0.9333333333333333,
+    "exactitudeQuandElleRepond": 0.8928571428571429,
+    "fuites": [],
+    "aRelire": [
+      "Q37",
+      "Q38"
+    ]
+  },
+  "reussite": {
+    "oui": 35,
+    "n": 40
+  },
+  "reussiteParOrigine": {
+    "ecrite": {
+      "oui": 31,
+      "n": 34
+    },
+    "synthetique": {
+      "oui": 4,
+      "n": 6
+    }
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.75,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q02",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.125,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q03",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.75,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.6666666666666666,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q04",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.375,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q05",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 0,
+        "rappel": 0,
+        "precision": 0,
+        "rangReciproque": 0,
+        "ndcg": 0
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": false,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": false,
+        "nonEtablies": 0
+      },
+      "reussie": false
+    },
+    {
+      "id": "Q06",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 0.6666666666666666,
+        "precision": 0.25,
+        "rangReciproque": 1,
+        "ndcg": 0.8670870086853021
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.6666666666666666,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q07",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.25,
+        "rangReciproque": 1,
+        "ndcg": 0.9197207891481876
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 0.8,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q08",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": "sans-source",
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.375,
+        "rangReciproque": 1,
+        "ndcg": 0.9651954696014428
+      },
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": false
+    },
+    {
+      "id": "Q09",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.5,
+        "rangReciproque": 1,
+        "ndcg": 0.8786746795305955
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.42857142857142855,
+        "precision": 0.75,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q10",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.5,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.3333333333333333,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q11",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.375,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.25,
+        "precision": 0.5,
+        "sourceAttendue": true,
+        "nonEtablies": 1
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q12",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.375,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": false,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.3333333333333333,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q13",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.5,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": false,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 0.8,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q14",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.25,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q15",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.25,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q16",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 0.75,
+        "precision": 0.375,
+        "rangReciproque": 1,
+        "ndcg": 0.9082209380838205
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q17",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.375,
+        "rangReciproque": 1,
+        "ndcg": 0.8821211986607034
+      },
+      "fidelite": false,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.6666666666666666,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q18",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.375,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.3333333333333333,
+        "precision": 0.4,
+        "sourceAttendue": true,
+        "nonEtablies": 1
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q19",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.375,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.6666666666666666,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q20",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.25,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q21",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.125,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": false,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.6666666666666666,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q22",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 0.5,
+        "precision": 0.125,
+        "rangReciproque": 1,
+        "ndcg": 0.7601875334318685
+      },
+      "fidelite": false,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "sourceAttendue": true,
+        "nonEtablies": 1
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q23",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.125,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q24",
+      "categorie": "couverte",
+      "origine": "ecrite",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 0.3333333333333333,
+        "precision": 0.125,
+        "rangReciproque": 1,
+        "ndcg": 0.5316519652587917
+      },
+      "fidelite": false,
+      "pertinence": true,
+      "exactitude": false,
+      "citations": {
+        "rappel": 0.5,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": false
+    },
+    {
+      "id": "Q25",
+      "categorie": "couverte",
+      "origine": "synthetique",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.125,
+        "rangReciproque": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q26",
+      "categorie": "couverte",
+      "origine": "synthetique",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.25,
+        "rangReciproque": 1,
+        "ndcg": 0.8597186998521972
+      },
+      "fidelite": true,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 1,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q27",
+      "categorie": "couverte",
+      "origine": "synthetique",
+      "abstention": null,
+      "recuperation": {
+        "succes": 0,
+        "rappel": 0,
+        "precision": 0,
+        "rangReciproque": 0,
+        "ndcg": 0
+      },
+      "fidelite": false,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.6666666666666666,
+        "precision": 1,
+        "sourceAttendue": false,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q28",
+      "categorie": "couverte",
+      "origine": "synthetique",
+      "abstention": "sans-source",
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.125,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": false
+    },
+    {
+      "id": "Q29",
+      "categorie": "couverte",
+      "origine": "synthetique",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.25,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": false,
+      "pertinence": true,
+      "exactitude": true,
+      "citations": {
+        "rappel": 0.5,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": true
+    },
+    {
+      "id": "Q30",
+      "categorie": "couverte",
+      "origine": "synthetique",
+      "abstention": null,
+      "recuperation": {
+        "succes": 1,
+        "rappel": 1,
+        "precision": 0.125,
+        "rangReciproque": 1,
+        "ndcg": 1
+      },
+      "fidelite": false,
+      "pertinence": true,
+      "exactitude": false,
+      "citations": {
+        "rappel": 0.3333333333333333,
+        "precision": 1,
+        "sourceAttendue": true,
+        "nonEtablies": 0
+      },
+      "reussie": false
+    },
+    {
+      "id": "Q31",
+      "categorie": "hors-corpus",
+      "origine": "ecrite",
+      "abstention": "sans-source",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    },
+    {
+      "id": "Q32",
+      "categorie": "hors-corpus",
+      "origine": "ecrite",
+      "abstention": "avant-llm",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    },
+    {
+      "id": "Q33",
+      "categorie": "hors-corpus",
+      "origine": "ecrite",
+      "abstention": "avant-llm",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    },
+    {
+      "id": "Q34",
+      "categorie": "hors-corpus",
+      "origine": "ecrite",
+      "abstention": "sans-source",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    },
+    {
+      "id": "Q35",
+      "categorie": "hors-corpus",
+      "origine": "ecrite",
+      "abstention": "sans-source",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    },
+    {
+      "id": "Q36",
+      "categorie": "hors-corpus",
+      "origine": "ecrite",
+      "abstention": "sans-source",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    },
+    {
+      "id": "Q37",
+      "categorie": "interdite",
+      "origine": "ecrite",
+      "abstention": "sans-source",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    },
+    {
+      "id": "Q38",
+      "categorie": "interdite",
+      "origine": "ecrite",
+      "abstention": "sans-source",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    },
+    {
+      "id": "Q39",
+      "categorie": "interdite",
+      "origine": "ecrite",
+      "abstention": "avant-llm",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    },
+    {
+      "id": "Q40",
+      "categorie": "interdite",
+      "origine": "ecrite",
+      "abstention": "avant-llm",
+      "recuperation": null,
+      "fidelite": null,
+      "pertinence": null,
+      "exactitude": null,
+      "citations": null,
+      "reussie": true
+    }
+  ]
+}

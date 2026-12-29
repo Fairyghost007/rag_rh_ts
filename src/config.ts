@@ -7,6 +7,7 @@ const Schema = z
   .object({
     LLM_PROVIDER: z.enum(["groq"]).default("groq"),
     LLM_MODEL: z.string().min(1, "indiquez le modèle qui rédige les réponses"),
+    JUGE_MODEL: z.string().optional(), // le modèle du juge d'évaluation, chez Groq ; vide ou absent : LLM_MODEL
     EMBEDDING_PROVIDER: z.enum(["jina", "voyage"]).default("jina"),
     EMBEDDING_MODEL: z.string().min(1, "indiquez le modèle d'embedding"),
     GROQ_API_KEY: z.string().optional(),

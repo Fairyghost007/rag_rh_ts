@@ -1,0 +1,48 @@
+# Évaluer Rhéa à chaque push et à chaque pull request : les tests, puis la récupération sur le jeu d'évaluation.
+# Aucun appel LLM dans ce job : --sans-llm désactive les filtres extraits de la question et la condensation des
+# questions de suite. Il ne demande que JINA_API_KEY (secret GitHub Actions, gratuit).
+# Les étapes avec un LLM (réponses, juge…) se lancent à la main avec GROQ_API_KEY.
+name: Évaluation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  recuperation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env: # identifiants locaux jetables pour la base du conteneur (aucun secret du dépôt)
+      LLM_PROVIDER: groq
+      LLM_MODEL: openai/gpt-oss-120b
+      EMBEDDING_PROVIDER: jina
+      EMBEDDING_MODEL: jina-embeddings-v3
+      JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+      POSTGRES_USER: ci
+      POSTGRES_PASSWORD: ci
+      POSTGRES_DB: ghoste
+      DATABASE_URL: postgresql://ci:ci@localhost:5433/ghoste
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run db:up
+      - run: npm run ingest
+      - run: npm run decouper
+      - run: npm run indexer
+      - run: npm run eval:verifier
+      # Échoue si une moyenne passe sous son minimum (eval/minimums.json)
+      - run: npm run eval:recherche -- --minimums eval/minimums.json --sans-llm

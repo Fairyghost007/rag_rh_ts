@@ -34,7 +34,21 @@
     "prompt": "tsx --env-file=.env src/outils/afficher-prompt.ts",
     "repondre": "tsx --env-file=.env src/outils/repondre.ts",
     "seuils": "tsx --env-file=.env src/outils/seuils.ts",
-    "serveur": "tsx --env-file=.env src/outils/lancer-serveur.ts"
+    "serveur": "tsx --env-file=.env src/outils/lancer-serveur.ts",
+    "eval:generer": "tsx --env-file=.env src/outils/generer-questions.ts",
+    "eval:verifier": "tsx --env-file=.env src/outils/verifier-jeu.ts",
+    "eval:recherche": "tsx --env-file=.env src/outils/evaluer-recherche.ts",
+    "eval:repondre": "tsx --env-file=.env src/outils/enregistrer-reponses.ts",
+    "eval:juger": "tsx --env-file=.env src/outils/juger-reponses.ts",
+    "eval:etiqueter": "tsx src/outils/etiqueter.ts",
+    "eval:calibrer": "tsx src/outils/calibrer-juge.ts",
+    "eval:citations": "tsx --env-file=.env src/outils/evaluer-citations.ts",
+    "eval:abstention": "tsx src/outils/evaluer-abstention.ts",
+    "eval": "tsx --env-file=.env src/outils/evaluer.ts",
+    "eval:bilan": "tsx src/outils/faire-le-bilan.ts",
+    "eval:erreurs": "tsx src/outils/analyser-erreurs.ts",
+    "eval:diagnostic": "tsx src/outils/diagnostiquer.ts",
+    "eval:contexte": "tsx --env-file=.env src/outils/analyser-contexte.ts"
   },
   "dependencies": {
     "@joplin/turndown-plugin-gfm": "^1.0.73",

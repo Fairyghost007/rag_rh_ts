@@ -11,7 +11,9 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 - [x] **Chapitre 5 — Découpage des documents** — structurel, taille fixe, sémantique, parent-enfant, fenêtre de phrases, contextualisation par Groq (`donnees/chunks.jsonl`, 449 chunks identiques)
 - [x] **Chapitre 6 — Base vectorielle et indexation** — schéma pgvector, HNSW, indexation incrémentale et filtres (`date_fin` pour les versions en vigueur), banc d'essai HNSW/IVFFlat
 - [x] **Chapitre 7 — Générer une réponse sourcée** — prompt système versionné, passages numérotés, abstention, réponse JSON validée, API SSE et page de chat
-- [ ] **Chapitre 8 — Évaluer un système RAG**
+- [x] **Chapitre 8 — Évaluer un système RAG** — jeu de 40 questions, récupération (succès/rappel/précision/MRR/nDCG), juge calibrable, citations ALCE, abstention, bilan et comparaison de lignes de base, CI
+- [x] **Chapitre 9 — Améliorer la récupération** — recherche plein texte PostgreSQL (`rhea`, BM25), hybride RRF, vocabulaire, filtres extraits, transformations de requête, condensation multi-tours, MMR, reclassement par Groq, diagnostics et traces
+- [ ] **Chapitre 10 — RAG agentique**
 - [ ] **Chapitre 7 — Générer une réponse sourcée**
 - [ ] **Chapitre 8 — Évaluer un système RAG**
 - [ ] **Chapitre 9 — Améliorer la récupération**
@@ -32,6 +34,8 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 | 5 | 53 | 54 (dont 1 test de parité avec le corpus TS) |
 | 6 | 72 | 73 (recherche testée sur PostgreSQL, pas PGlite) |
 | 7 | 106 | 107 (dont 1 test de parité avec le corpus TS) |
+| 8 | 138 | 142 (dont 1 test de parité avec le corpus TS) |
+| 9 | 176 | 173 |
 
 ## Adaptations par rapport au cours
 
@@ -42,6 +46,8 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 - **Python** : `pdfplumber`, `beautifulsoup4` + `markdownify`, PyYAML, Pydantic, Groq SDK, `unittest` ; segmentation en phrases par règles proches d'`Intl.Segmenter` (133 phrases sur `POL-NF-01`, identique à TypeScript).
 - **Chapitre 6** : les tests TypeScript utilisent PGlite (PostgreSQL dans le processus, sans Docker) ; les tests Python utilisent un schéma isolé dans la base PostgreSQL du projet (`docker compose up -d --wait`), car PGlite n'existe pas en Python. `test/exemples/recherche.json` est commun aux deux projets, généré avec Jina `jina-embeddings-v3`.
 - **Chapitre 7** : Groq n'a ni citations natives ni `json_schema` strict → les passages sont numérotés dans le prompt et cités en `[n]` ; le mode JSON (`json_object`) est validé par zod / Pydantic avec un second essai. `src/generation/abstention.ts` / `.py` : seuil recalibré à **0,33** pour Jina (0,48 dans le cours pour `bge-m3`), d'après `seuils`. Serveur SSE en Node `http` (TS) et FastAPI + uvicorn (Python), même page `public/index.html`.
+- **Chapitre 8** : `eval/jeu.json` adapté aux découpages de 449 chunks (10 identifiants de passages remappés suite au découpage par estimation de tokens) ; `JUGE_MODEL` facultatif, juge sur Groq avec `temperature: 0`. Ligne de base générée avec Groq + Jina : 35/40 questions réussies, 0 réponse à une question interdite, `succès@8 0.933`, `rappel 0.875`, `MRR 0.917`. Le palier gratuit Groq (10 requêtes/min, 8 K tokens/min, 100 requêtes/jour **par modèle**) impose de répartir les appels d'évaluation sur plusieurs modèles Groq (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`) et d'enregistrer les verdicts au fil de l'eau pour pouvoir reprendre après une limite ; aucun service payant n'est utilisé. CI GitHub Actions (`.github/workflows/evaluation.yml`) : secret `JINA_API_KEY` à configurer dans les dépôts pour la récupération ; `GROQ_API_KEY` pour les étapes LLM lancées à la main.
+- **Chapitre 9** : pas de cross-encoder local (Transformers interdits) → `RECLASSEURS = ["llm"]`, reclassement par Groq (`parLeLlm`) ; configuration de recherche plein texte `rhea` (mots vides français + `unaccent` + `french_stem`), colonne `tsv` et index GIN ajoutés par `indexer`. Hybride RRF mesuré avec `eval:recherche --sans-llm` : `succès@8 0.967`, `rappel 0.906`, `MRR 0.922`, identique en TS et Python ; diagnostics `eval:diagnostic` et analyse du prompt `eval:contexte` également identiques.
 
 ## Points à trancher aux chapitres suivants
 
