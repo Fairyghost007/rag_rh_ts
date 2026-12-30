@@ -6,7 +6,7 @@ import { config } from "./config.ts";
 import { avecReprises } from "./repris.ts";
 
 export { avecReprises };
-export type Usage = { entree: number; enCache: number; sortie: number }; // enCache : tokens d'entrée relus dans le cache
+export type Usage = { entree: number; enCache: number; sortie: number; ecritCache?: number };
 export type Llm = (debut: string, fin: string) => Promise<{ texte: string; usage: Usage }>;
 
 const MAX_TOKENS = 1024; // plafond de la sortie (réflexion comprise chez gpt-oss), large pour une ou deux phrases

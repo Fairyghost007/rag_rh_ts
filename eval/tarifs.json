@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-30",
+  "source": "https://console.groq.com/docs/rate-limits",
+  "modeles": {
+    "groq openai/gpt-oss-120b": { "entree": 0, "enCache": 0, "sortie": 0 },
+    "groq openai/gpt-oss-20b": { "entree": 0, "enCache": 0, "sortie": 0 },
+    "groq qwen/qwen3.8-27b": { "entree": 0, "enCache": 0, "sortie": 0 },
+    "gemini gemini-2.5-flash": { "entree": 0, "enCache": 0, "sortie": 0 }
+  },
+  "fileSearchPour1000": 0
+}
