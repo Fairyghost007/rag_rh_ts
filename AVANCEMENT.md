@@ -13,7 +13,8 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 - [x] **Chapitre 7 — Générer une réponse sourcée** — prompt système versionné, passages numérotés, abstention, réponse JSON validée, API SSE et page de chat
 - [x] **Chapitre 8 — Évaluer un système RAG** — jeu de 40 questions, récupération (succès/rappel/précision/MRR/nDCG), juge calibrable, citations ALCE, abstention, bilan et comparaison de lignes de base, CI
 - [x] **Chapitre 9 — Améliorer la récupération** — recherche plein texte PostgreSQL (`rhea`, BM25), hybride RRF, vocabulaire, filtres extraits, transformations de requête, condensation multi-tours, MMR, reclassement par Groq, diagnostics et traces
-- [ ] **Chapitre 10 — RAG agentique**
+- [x] **Chapitre 10 — RAG agentique** — boucle d'outils Groq (`tool_calls`), outils de recherche/RH/fichiers, garde-fous et journal, serveur MCP, évaluation de l'agent
+- [ ] **Chapitre 11 — RAG managé et frameworks**
 - [ ] **Chapitre 7 — Générer une réponse sourcée**
 - [ ] **Chapitre 8 — Évaluer un système RAG**
 - [ ] **Chapitre 9 — Améliorer la récupération**
@@ -36,6 +37,7 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 | 7 | 106 | 107 (dont 1 test de parité avec le corpus TS) |
 | 8 | 138 | 142 (dont 1 test de parité avec le corpus TS) |
 | 9 | 176 | 173 |
+| 10 | 216 | 191 |
 
 ## Adaptations par rapport au cours
 
@@ -48,6 +50,7 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 - **Chapitre 7** : Groq n'a ni citations natives ni `json_schema` strict → les passages sont numérotés dans le prompt et cités en `[n]` ; le mode JSON (`json_object`) est validé par zod / Pydantic avec un second essai. `src/generation/abstention.ts` / `.py` : seuil recalibré à **0,33** pour Jina (0,48 dans le cours pour `bge-m3`), d'après `seuils`. Serveur SSE en Node `http` (TS) et FastAPI + uvicorn (Python), même page `public/index.html`.
 - **Chapitre 8** : `eval/jeu.json` adapté aux découpages de 449 chunks (10 identifiants de passages remappés suite au découpage par estimation de tokens) ; `JUGE_MODEL` facultatif, juge sur Groq avec `temperature: 0`. Ligne de base générée avec Groq + Jina : 35/40 questions réussies, 0 réponse à une question interdite, `succès@8 0.933`, `rappel 0.875`, `MRR 0.917`. Le palier gratuit Groq (10 requêtes/min, 8 K tokens/min, 100 requêtes/jour **par modèle**) impose de répartir les appels d'évaluation sur plusieurs modèles Groq (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`) et d'enregistrer les verdicts au fil de l'eau pour pouvoir reprendre après une limite ; aucun service payant n'est utilisé. CI GitHub Actions (`.github/workflows/evaluation.yml`) : secret `JINA_API_KEY` à configurer dans les dépôts pour la récupération ; `GROQ_API_KEY` pour les étapes LLM lancées à la main.
 - **Chapitre 9** : pas de cross-encoder local (Transformers interdits) → `RECLASSEURS = ["llm"]`, reclassement par Groq (`parLeLlm`) ; configuration de recherche plein texte `rhea` (mots vides français + `unaccent` + `french_stem`), colonne `tsv` et index GIN ajoutés par `indexer`. Hybride RRF mesuré avec `eval:recherche --sans-llm` : `succès@8 0.967`, `rappel 0.906`, `MRR 0.922`, identique en TS et Python ; diagnostics `eval:diagnostic` et analyse du prompt `eval:contexte` également identiques.
+- **Chapitre 10** : appels d'outils via Groq Chat Completions (`tools` / `tool_calls` / `role: "tool"`) à la place des API Anthropic et OpenAI ; MCP officiel (`@modelcontextprotocol/server` en TS, `mcp` 2.x en Python) avec les outils de lecture (`chercher_documents`, `calculer_indemnite_km`). Les salariés et soldes fictifs sont chargés depuis `corpus/soldes/soldes.sql` (180 salariés) ; l'identité vient toujours de la session, jamais d'un argument du LLM.
 
 ## Points à trancher aux chapitres suivants
 

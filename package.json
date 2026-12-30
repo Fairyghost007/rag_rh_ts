@@ -48,10 +48,17 @@
     "eval:bilan": "tsx src/outils/faire-le-bilan.ts",
     "eval:erreurs": "tsx src/outils/analyser-erreurs.ts",
     "eval:diagnostic": "tsx src/outils/diagnostiquer.ts",
-    "eval:contexte": "tsx --env-file=.env src/outils/analyser-contexte.ts"
+    "eval:contexte": "tsx --env-file=.env src/outils/analyser-contexte.ts",
+    "agent": "tsx --env-file=.env src/outils/agent.ts",
+    "donnees:rh": "tsx --env-file=.env src/outils/charger-donnees-rh.ts",
+    "eval:agent": "tsx --env-file=.env src/outils/evaluer-agent.ts",
+    "eval:agent:juger": "tsx --env-file=.env src/outils/juger-agent.ts",
+    "textes": "tsx src/outils/exporter-textes.ts",
+    "mcp": "tsx --env-file=.env src/outils/serveur-mcp.ts"
   },
   "dependencies": {
     "@joplin/turndown-plugin-gfm": "^1.0.73",
+    "@modelcontextprotocol/server": "^2.6.0",
     "cheerio": "^1.2.0",
     "groq-sdk": "^1.6.0",
     "pg": "^8.23.1",
