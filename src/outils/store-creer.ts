@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DOSSIER_TEXTES } from "../agent/fichiers.ts";
 import { lireDocuments } from "../decoupage/corpus.ts";
 import { clientGemini, geminiFetch } from "../gere/client.ts";
-import { attributsDe, ecrireStore, FICHIER_STORE, type Store } from "../gere/store.ts";
+import { attributsDe, ecrireStore, FICHIER_STORE, metadonneesGemini, type Store } from "../gere/store.ts";
 import { aujourdhui } from "../recherche/passages.ts";
 import { dateDeFin } from "../stockage/chunks.ts";
 
@@ -45,7 +45,7 @@ for (const d of ouverts) {
     `--${limite}`,
     "Content-Type: application/json; charset=UTF-8",
     "",
-    JSON.stringify({ file: { displayName: `${d.id}.md`, customMetadata: attributs } }),
+    JSON.stringify({ file: { displayName: `${d.id}.md` } }),
     `--${limite}`,
     "Content-Type: text/markdown; charset=UTF-8",
     "",
@@ -68,7 +68,7 @@ for (const d of ouverts) {
   const importation = await geminiFetch(base, cle, `${cree.name}:importFile`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ fileName: fichier.file.name, customMetadata: attributs }),
+    body: JSON.stringify({ fileName: fichier.file.name, customMetadata: metadonneesGemini(attributs) }),
   }).then((r) => r.json() as Promise<{ name?: string }>);
   if (importation.name) await attendreOperation(importation.name);
   console.log(`${d.id.padEnd(20)} indexé (${attributs.debut} → ${attributs.fin})`);

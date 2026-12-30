@@ -35,11 +35,21 @@ export function attributsDe(document: Document, dateFin: string | null): Attribu
   };
 }
 
-// Un filtre métadonnées Gemini : « debut <= date ET fin > date », et optionnellement un type de document
+// Gemini attend une liste de paires {key, stringValue|numericValue}, pas un objet JSON plat.
+// debut et fin sont des entiers AAAAMMJJ (comparaisons numériques), document et type des chaînes
+export function metadonneesGemini(attributs: Attributs): { key: string; stringValue?: string; numericValue?: number }[] {
+  return Object.entries(attributs).map(([key, valeur]) =>
+    key === "debut" || key === "fin"
+      ? { key, numericValue: Number(valeur) }
+      : { key, stringValue: valeur },
+  );
+}
+
+// Un filtre métadonnées Gemini (syntaxe AIP-160) : « debut <= date ET fin > date », et optionnellement un type
 export function filtreEnVigueur(date: string, types: string[] = []): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Date attendue au format AAAA-MM-JJ, reçu : ${date}`);
   const jour = String(formatDate(date));
   const parties = [`debut <= ${jour}`, `fin > ${jour}`];
-  if (types.length > 0) parties.push(`(type = ${types.join(" OR type = ")})`);
+  if (types.length > 0) parties.push(`(type = ${types.map((t) => `"${t}"`).join(" OR type = ")})`);
   return parties.map((p) => `(${p})`).join(" AND ");
 }

@@ -34,7 +34,14 @@ export type ReponseGemini = {
   candidates?: {
     content?: { parts?: { text?: string }[] };
     groundingMetadata?: {
-      groundingChunks?: { retrievedContext?: { uri?: string; title?: string; text?: string } }[];
+      groundingChunks?: {
+        retrievedContext?: {
+          uri?: string;
+          title?: string;
+          text?: string;
+          customMetadata?: { key?: string; stringValue?: string; numericValue?: number }[];
+        };
+      }[];
       groundingSupports?: {
         segment?: { text?: string; startIndex?: number; endIndex?: number };
         groundingChunkIndices?: number[];
@@ -58,7 +65,7 @@ export function corpsGemini(demande: Demande, reglages: ReglagesFileSearch) {
     tools: [
       {
         fileSearch: {
-          fileSearchStores: [demande.store],
+          fileSearchStoreNames: [demande.store],
           topK: reglages.k,
           ...((demande.filtres ?? reglages.filtre) && { metadataFilter: demande.filtres ?? reglages.filtre }),
         },
@@ -73,11 +80,20 @@ export function lireReponseGemini(reponse: ReponseGemini): ReponseFileSearch {
   const candidat = reponse.candidates?.[0];
   const texte = (candidat?.content?.parts ?? []).map((p) => p.text ?? "").join("");
   const grounding = candidat?.groundingMetadata;
-  const passages: PassageTrouve[] = (grounding?.groundingChunks ?? []).map((c) => ({
-    document: (c.retrievedContext?.title ?? c.retrievedContext?.uri ?? "?").replace(/\.md$/, "").split("/").at(-1) ?? "?",
-    score: 0, // Gemini File Search ne rend pas de score de similarité
-    texte: c.retrievedContext?.text ?? "",
-  }));
+  const passages: PassageTrouve[] = (grounding?.groundingChunks ?? []).map((c) => {
+    const contexte = c.retrievedContext;
+    const texte = contexte?.text ?? "";
+    // Le titre est parfois l'identifiant interne du fichier ; l'en-tête <!-- ID · type · … --> écrit par npm run textes
+    // donne le vrai document de Kalyo, celui que connaissent les juges et les citations de Rhéa
+    const enTete = /^<!--\s*([A-Z][A-Z0-9-]*)\s*·/.exec(texte.trim())?.[1];
+    const meta = (contexte?.customMetadata ?? []).find((m: { key?: string }) => m.key === "document")?.stringValue;
+    const titre = (contexte?.title ?? contexte?.uri ?? "?").replace(/\.md$/, "").split("/").at(-1) ?? "?";
+    return {
+      document: enTete ?? meta ?? (/^[A-Z][A-Z0-9-]*$/.test(titre) ? titre : "?"),
+      score: 0, // Gemini File Search ne rend pas de score de similarité
+      texte,
+    };
+  });
   const citations: Citation[] = (grounding?.groundingSupports ?? []).flatMap((s) =>
     [...new Set(s.groundingChunkIndices ?? [])]
       .filter((i) => passages[i])

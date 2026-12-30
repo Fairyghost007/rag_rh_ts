@@ -30,7 +30,7 @@ const r = await geminiFetch(base, cle, `models/${config.FILE_SEARCH_MODEL}:gener
   body: JSON.stringify({
     systemInstruction: { parts: [{ text: "Cherche dans la documentation RH les passages qui répondent à la question. Cite les fichiers." }] },
     contents: [{ role: "user", parts: [{ text: `Date du jour : ${values.date}\n\nQuestion : ${question}` }] }],
-    tools: [{ fileSearch: { fileSearchStores: [store.id], topK: k, ...(filtre && { metadataFilter: filtre }) } }],
+    tools: [{ fileSearch: { fileSearchStoreNames: [store.id], topK: k, ...(filtre && { metadataFilter: filtre }) } }],
     generationConfig: { temperature: 0, maxOutputTokens: 256 },
   }),
 }).then((rep) => rep.json() as Promise<ReponseGemini>);

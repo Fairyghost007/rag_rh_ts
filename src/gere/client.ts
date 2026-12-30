@@ -11,9 +11,11 @@ export function clientGemini(): { cle: string; base: string } {
   return { cle, base: GEMINI_BASE };
 }
 
-// Un appel à l'API Gemini, avec la clé dans l'en-tête ; les erreurs gardent le statut HTTP
+// Un appel à l'API Gemini, avec la clé dans l'en-tête ; les erreurs gardent le statut HTTP.
+// Les téléversements vont sur /upload/v1beta/..., à la racine de l'hôte, pas sous /v1beta/
 export async function geminiFetch(base: string, cle: string, chemin: string, init: RequestInit = {}): Promise<Response> {
-  const reponse = await fetch(`${base}/${chemin.replace(/^\//, "")}`, {
+  const racine = chemin.startsWith("upload/") ? base.replace(/\/v1beta$/, "") : base;
+  const reponse = await fetch(`${racine}/${chemin.replace(/^\//, "")}`, {
     ...init,
     headers: { "x-goog-api-key": cle, ...init.headers },
   });

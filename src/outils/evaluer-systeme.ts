@@ -2,7 +2,7 @@
 // LangChain ou le RAG géré d'OpenAI. Pour chaque question, on enregistre au format des traces de l'agent ce
 // que le système a lu et répondu, ses tokens, ses appels de recherche facturés et sa durée ; npm run eval:agent:juger
 // juge ensuite ces traces avec le même juge, et npm run eval:comparer met les systèmes côte à côte
-// Lancement : npm run eval:systeme -- --systeme maison|langchain|file-search [--date 2026-10-13] [--traces eval/traces/<systeme>.json]
+// Lancement : npm run eval:systeme -- --systeme maison|langchain|file-search [--date 2026-10-13] [--traces eval/traces/<systeme>.json] [--limite N]
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
@@ -20,7 +20,7 @@ import { aujourdhui } from "../recherche/passages.ts";
 
 const SYSTEMES = ["maison", "langchain", "file-search"];
 const { values } = parseArgs({
-  options: { systeme: { type: "string" }, date: { type: "string", default: aujourdhui() }, traces: { type: "string" } },
+  options: { systeme: { type: "string" }, date: { type: "string", default: aujourdhui() }, traces: { type: "string" }, limite: { type: "string" } },
 });
 const nom = values.systeme ?? "";
 if (!SYSTEMES.includes(nom)) throw new Error(`--systeme attend ${SYSTEMES.join(", ")}`);
@@ -47,7 +47,10 @@ if (nom === "file-search") {
 
 const traces: TraceAgent[] = [];
 try {
-  for (const q of await lireJeu()) {
+  const jeu = await lireJeu();
+  const limite = values.limite ? Number(values.limite) : jeu.length;
+  if (!Number.isInteger(limite) || limite < 1) throw new Error("--limite attend un entier positif");
+  for (const q of jeu.slice(0, limite)) {
     const debut = performance.now();
     const historique = q.categorie === "couverte" ? (q.historique ?? []) : [];
     const r = await systeme(q.question, q.date ?? values.date, historique);

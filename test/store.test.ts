@@ -27,8 +27,7 @@ function passe(a: Record<string, string>, filtre: string): boolean {
     if (m) return Number(a[m[1]]) <= Number(m[2]);
     const g = /^\((\w+) > (\d+)\)$/.exec(partie);
     if (g) return Number(a[g[1]]) > Number(g[2]);
-    const t = /^\(\(type = (.+)\)\)$/.exec(partie);
-    if (t) return t[1].split(" OR type = ").includes(a.type);
+    if (partie.startsWith("(type = ")) return [...partie.matchAll(/type = "([^"]+)"/g)].some((t) => t[1] === a.type);
     throw new Error(`filtre non rejoué : ${partie}`);
   });
 }
@@ -60,7 +59,7 @@ test("corpsGemini déclare l'outil file_search, le store, le filtre et l'histori
   );
   assert.equal(corps.systemInstruction.parts[0].text, "Tu es Rhéa.");
   assert.deepEqual(corps.tools, [
-    { fileSearch: { fileSearchStores: ["fileSearchStores/test"], topK: 8, metadataFilter: filtreEnVigueur("2026-10-16") } },
+    { fileSearch: { fileSearchStoreNames: ["fileSearchStores/test"], topK: 8, metadataFilter: filtreEnVigueur("2026-10-16") } },
   ]);
   const contenus = corps.contents as { role: string; parts: { text: string }[] }[];
   assert.deepEqual(contenus.map((c) => c.role), ["user", "model", "user"]);
