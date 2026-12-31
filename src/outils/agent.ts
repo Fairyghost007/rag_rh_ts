@@ -14,6 +14,8 @@ import { chercherDocuments } from "../agent/chercher.ts";
 import { DOSSIER_TEXTES, outilsFichiers } from "../agent/fichiers.ts";
 import { creerLlmAgent } from "../agent/llm-agent.ts";
 import { calculerIndemniteKm, consulterProfil, consulterSolde, ouvrirTicket } from "../agent/outils-rh.ts";
+import { consulterOrganigramme } from "../agent/organigramme.ts";
+import { interrogerSoldes } from "../agent/soldes-sql.ts";
 import { fichiersCites, sourcesCitees } from "../agent/sources.ts";
 import { config } from "../config.ts";
 import { pool } from "../db.ts";
@@ -54,6 +56,8 @@ const outils = [
   ...recherches,
   consulterSolde(pool),
   consulterProfil(pool),
+  consulterOrganigramme(pool),
+  interrogerSoldes(pool, creerLlm()),
   calculerIndemniteKm(),
   ouvrirTicket(pool),
 ];
@@ -85,6 +89,9 @@ const agent = {
   condenser: (question: string, historique: Echange[]) => condenser(question, historique, llmSimple),
   confirmer,
   journaliser: journalJsonl(),
+  // Avec un salarié connecté, sa fiche de l'organigramme d'office (son manager, sa chaîne) : à « Qui est mon manager ? »,
+  // le LLM ne sait pas qui est le salarié, et rien ne garantit qu'il demande la fiche. Pour un collègue nommé, il décide
+  appelsDOffice: values.matricule ? [{ id: "organigramme-d-office", nom: "consulter_organigramme", arguments: { personne: null } }] : [],
 };
 
 const secondes = (ms: number) => (ms / 1000).toFixed(1);

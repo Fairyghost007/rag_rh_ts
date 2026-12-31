@@ -15,13 +15,7 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 - [x] **Chapitre 9 — Améliorer la récupération** — recherche plein texte PostgreSQL (`rhea`, BM25), hybride RRF, vocabulaire, filtres extraits, transformations de requête, condensation multi-tours, MMR, reclassement par Groq, diagnostics et traces
 - [x] **Chapitre 10 — RAG agentique** — boucle d'outils Groq (`tool_calls`), outils de recherche/RH/fichiers, garde-fous et journal, serveur MCP, évaluation de l'agent
 - [x] **Chapitre 11 — RAG managé et frameworks** — interface `src/gere/` vers Gemini File Search, LangChain.js / LangChain Python sur la base existante, Mastra / LangGraph, comparaison de systèmes (centiles, coûts, McNemar)
-- [ ] **Chapitre 12 — Au-delà du texte brut**
-- [ ] **Chapitre 7 — Générer une réponse sourcée**
-- [ ] **Chapitre 8 — Évaluer un système RAG**
-- [ ] **Chapitre 9 — Améliorer la récupération**
-- [ ] **Chapitre 10 — RAG agentique**
-- [ ] **Chapitre 11 — RAG managé et frameworks**
-- [ ] **Chapitre 12 — Au-delà du texte brut**
+- [x] **Chapitre 12 — Au-delà du texte brut** — OCR local Tesseract (`scans`, `note-de-frais` avec contrôles), organigramme en graphe (`WITH RECURSIVE`, outil citable), text-to-SQL validé par l'arbre PostgreSQL et exécuté sous `rhea_lecture` avec sécurité par ligne, évaluation `eval/jeu-c12.json`
 - [ ] **Chapitre 13 — Sécurité et confidentialité**
 - [ ] **Chapitre 14 — Mise en production**
 - [ ] **Chapitre 15 — Exploiter Rhéa en production**
@@ -40,6 +34,7 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 | 9 | 176 | 173 |
 | 10 | 216 | 191 |
 | 11 | 228 | 201 |
+| 12 | 255 | 226 |
 
 ## Adaptations par rapport au cours
 
@@ -54,8 +49,9 @@ Une case `[x]` signifie que le chapitre est implémenté **et vérifié** dans l
 - **Chapitre 9** : pas de cross-encoder local (Transformers interdits) → `RECLASSEURS = ["llm"]`, reclassement par Groq (`parLeLlm`) ; configuration de recherche plein texte `rhea` (mots vides français + `unaccent` + `french_stem`), colonne `tsv` et index GIN ajoutés par `indexer`. Hybride RRF mesuré avec `eval:recherche --sans-llm` : `succès@8 0.967`, `rappel 0.906`, `MRR 0.922`, identique en TS et Python ; diagnostics `eval:diagnostic` et analyse du prompt `eval:contexte` également identiques.
 - **Chapitre 10** : appels d'outils via Groq Chat Completions (`tools` / `tool_calls` / `role: "tool"`) à la place des API Anthropic et OpenAI ; MCP officiel (`@modelcontextprotocol/server` en TS, `mcp` 2.x en Python) avec les outils de lecture (`chercher_documents`, `calculer_indemnite_km`). Les salariés et soldes fictifs sont chargés depuis `corpus/soldes/soldes.sql` (180 salariés) ; l'identité vient toujours de la session, jamais d'un argument du LLM.
 - **Chapitre 11** : RAG géré via **Gemini API File Search** (`src/gere/` : `client.ts`, `store.ts`, `file-search.ts`) derrière une interface unique, à la place d'OpenAI Vector Stores ; testé en réel dans les deux langues avec `GEMINI_API_KEY` (palier gratuit) : 29 fichiers indexés avec métadonnées `document`, `type`, `debut`, `fin`, filtre AIP-160 en vigueur, citations rendues à partir des métadonnées ou de l'en-tête `<!-- ID · … -->`. Modèle `gemini-3.5-flash-lite` (`gemini-2.5-flash` n'est plus disponible pour les nouveaux comptes). LangChain.js et LangChain Python utilisent Groq par son point d'accès compatible OpenAI ; Mastra (TS) fonctionne avec `LLM_MODEL=qwen/qwen3.8-27b` (avec `gpt-oss`, le SDK AI renvoie `reasoning_content` que Groq refuse en entrée), et LangGraph tient lieu de Mastra en Python. `eval/tarifs.json` indique des coûts nuls (paliers gratuits Groq et Gemini).
+- **Chapitre 12** : lecture des images par **Tesseract en local** (`src/vision/regarder.ts` / `.py`, `--psm 3`, `-l fra`) ; la transcription Markdown garde `relue: false` jusqu'à relecture humaine, et l'extraction JSON de la note de frais passe par Groq (schéma zod / Pydantic + second essai), contrôlée par `controler`. Organigramme parcouru par `WITH RECURSIVE … CYCLE` sur la table `salaries` (pas de base de graphes), fiche rendue comme passage citable `ORGANIGRAMME-K#####1`. Text-to-SQL : validation de l'arbre PostgreSQL (`libpg-query` 18.3 en TS, `pglast` 8.9 en Python), puis exécution sous le rôle `rhea_lecture` dans une transaction `READ ONLY` avec sécurité par ligne sur `soldes` et `salaries` ; `set_config` et `plpgsql` retirés à `PUBLIC`. `eval/jeu-c12.json` (22 questions, 5 familles) noté mécaniquement ; échantillons vérifiés en réel : L1/L2/R1, V1 (scan OCR), S2 (SQL → 11 salariés), avec 255 tests TS et 226 tests Python au vert.
 
 ## Points à trancher aux chapitres suivants
 
 - **Chapitre 11** : `GEMINI_API_KEY` fourni (clé gratuite Google AI Studio) : `store:creer` / `store:chercher` / `store:repondre` / `store:supprimer` testés en réel ; les données fictives Kalyo sont hébergées par Google.
-- **Chapitre 12** : OCR local Tesseract (à installer avec `brew install tesseract` + français) à la place de la vision Gemini/macOS.
+- **Chapitre 12** : OCR local **Tesseract 5.5.6** (`fra`) à la place de la vision Gemini/macOS ou Ollama. Homebrew ne publie pas de bouteille pour macOS 12 Intel (`brew install tesseract tesseract-lang` compile 48 dépendances depuis les sources), donc Tesseract a été installé depuis **conda-forge** dans un environnement local ; `TESSERACT_BIN` dans `.env` pointe sur un lanceur qui fixe `TESSDATA_PREFIX`. Le scan transcrit est relu (`relue: true`, `transcrit_par: tesseract fra`) puis indexé : le corpus passe à 128 documents / 450 chunks (identiques TS/Python). La note de frais manuscrite NDF-03 reste annotée « à relire » par les contrôles : l'OCR lit mal quelques chiffres manuscrits (« 148,00 € » → « 14,00 € »), ce que la vérification de la somme, du matricule et des dates signale exactement comme dans le cours.

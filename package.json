@@ -62,7 +62,12 @@
     "langchain": "tsx --env-file=.env src/outils/langchain.ts",
     "mastra": "tsx --env-file=.env src/outils/mastra.ts",
     "eval:systeme": "tsx --env-file=.env src/outils/evaluer-systeme.ts",
-    "eval:comparer": "tsx src/outils/comparer-systemes.ts"
+    "eval:comparer": "tsx src/outils/comparer-systemes.ts",
+    "eval:c12": "tsx --env-file=.env src/outils/evaluer-c12.ts",
+    "organigramme": "tsx --env-file=.env src/outils/organigramme.ts",
+    "sql": "tsx --env-file=.env src/outils/sql.ts",
+    "scans": "tsx --env-file=.env src/outils/scans.ts",
+    "note-de-frais": "tsx --env-file=.env src/outils/note-de-frais.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.112",
@@ -74,6 +79,7 @@
     "@modelcontextprotocol/server": "^2.6.0",
     "cheerio": "^1.2.0",
     "groq-sdk": "^1.6.0",
+    "libpg-query": "18.3.0",
     "pg": "^8.23.1",
     "pgvector": "^0.3.1",
     "turndown": "^7.2.5",
