@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import http from "node:http";
 import { z } from "zod";
 import { TOURS } from "../recherche/conversation.ts";
+import { pourLeTerminal } from "../ingestion/secrets.ts";
+import type { Profil } from "../recherche/droits.ts";
 import { repondreEnFlux, type Dependances } from "./rhea.ts";
 
 const TAILLE_MAX = 64 * 1024; // 64 Kio : assez pour une question et les derniers échanges, même en caractères de 3 octets
@@ -46,7 +48,9 @@ export const evenementSSE = (nom: string, donnees: unknown) => `event: ${nom}\nd
 const repondreJson = (res: http.ServerResponse, statut: number, corps: object) =>
   void res.writeHead(statut, { "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify(corps));
 
-export function creerServeur(dependances: Dependances): http.Server {
+export type DependancesServeur = Omit<Dependances, "profil"> & { profil: (matricule: string) => Promise<Profil | null> };
+
+export function creerServeur(dependances: DependancesServeur): http.Server {
   return http.createServer(async (req, res) => {
     if (req.method === "GET" && req.url === "/") return void res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(PAGE);
     if (req.method !== "POST" || req.url !== "/ask") return repondreJson(res, 404, { erreur: "inconnu : POST /ask ou GET /" });
@@ -55,6 +59,21 @@ export function creerServeur(dependances: Dependances): http.Server {
     if (!req.headers["content-type"]?.startsWith("application/json")) {
       return repondreJson(res, 415, { erreur: "Content-Type: application/json attendu" });
     }
+
+    // L'identité : l'en-tête X-Matricule tient lieu de session en local ; en production, il viendrait d'un jeton vérifié.
+    // Le profil se lit dans l'annuaire avant toute recherche : ni le client ni le LLM ne choisissent leurs droits.
+    const matricule = req.headers["x-matricule"];
+    if (typeof matricule !== "string" || !/^K\d{4}$/.test(matricule)) {
+      return repondreJson(res, 401, { erreur: "en-tête X-Matricule attendu : le matricule du salarié connecté" });
+    }
+    let profil: Profil | null;
+    try {
+      profil = await dependances.profil(matricule);
+    } catch (erreur) {
+      console.error("Erreur pendant la lecture du profil :", pourLeTerminal(erreur));
+      return repondreJson(res, 500, { erreur: "Rhéa n'a pas pu vérifier vos droits. Réessayez dans un instant." });
+    }
+    if (!profil) return repondreJson(res, 403, { erreur: "matricule inconnu" });
 
     // 3. Si le client part avant la fin (onglet fermé, bouton Arrêter), on coupe l'appel au LLM : inutile de générer
     // une réponse que personne ne lira. res.writableFinished dit si la réponse était déjà entièrement partie
@@ -81,13 +100,13 @@ export function creerServeur(dependances: Dependances): http.Server {
     res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", "X-Accel-Buffering": "no" });
     res.flushHeaders(); // les en-têtes partent tout de suite, sans attendre la recherche
     try {
-      for await (const { nom, donnees } of repondreEnFlux(demande.question, dependances, annulation.signal, demande.historique)) {
+      for await (const { nom, donnees } of repondreEnFlux(demande.question, { ...dependances, profil }, annulation.signal, demande.historique)) {
         if (!res.write(evenementSSE(nom, donnees))) await once(res, "drain", { signal: annulation.signal });
       }
     } catch (erreur) {
       if (annulation.signal.aborted) return; // le client est parti : personne à prévenir
       // Le détail reste dans le terminal du serveur : un message d'erreur peut contenir un bout de clé, une requête SQL, un chemin
-      console.error("Erreur pendant la réponse :", erreur);
+      console.error("Erreur pendant la réponse :", pourLeTerminal(erreur));
       res.write(evenementSSE("erreur", { message: "Rhéa n'a pas pu terminer sa réponse. Réessayez dans un instant." }));
     }
     res.end();

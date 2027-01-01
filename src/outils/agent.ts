@@ -23,6 +23,7 @@ import { PASSAGES_DEMANDES } from "../generation/prompt.ts";
 import { lirePromptSysteme } from "../generation/systeme.ts";
 import { creerLlm } from "../llm.ts";
 import { condenser, type Echange } from "../recherche/conversation.ts";
+import { profilDeSession } from "../recherche/droits.ts";
 import { aujourdhui, trouverPassages } from "../recherche/passages.ts";
 import type { Resultat } from "../recherche/vectorielle.ts";
 
@@ -51,7 +52,8 @@ if (!question || !/^\d{4}-\d{2}-\d{2}$/.test(values.date) || !Number.isInteger(t
 
 const systeme = await lirePromptSysteme(surFichiers ? "prompts/rhea-fichiers.md" : "prompts/rhea-agent.md");
 // Sur fichiers, les trois outils d'un agent de code remplacent la recherche de Rhéa
-const recherches = surFichiers ? outilsFichiers(DOSSIER_TEXTES) : [chercherDocuments((requete, date) => trouverPassages(pool, requete, PASSAGES_DEMANDES, date))];
+const profil = await profilDeSession(pool, values.matricule);
+const recherches = surFichiers ? outilsFichiers(DOSSIER_TEXTES) : [chercherDocuments((requete, date) => trouverPassages(pool, requete, PASSAGES_DEMANDES, profil, date))];
 const outils = [
   ...recherches,
   consulterSolde(pool),
@@ -110,7 +112,7 @@ const vus: Resultat[] = []; // tous les passages rendus par les outils : seules 
 const fichiersVus = new Set<string>(); // sur fichiers : ceux qui ont été lus, ou où une ligne a été trouvée
 const debut = performance.now();
 try {
-  for await (const etape of agir(question, agent, { date: values.date, matricule: values.matricule })) {
+  for await (const etape of agir(question, agent, { date: values.date, matricule: values.matricule, profil })) {
     if (etape.type === "appel") {
       // tour 0 : la recherche d'office ; « Secours » : celle du code quand le LLM n'a rien appelé
       const quand = etape.tour === 0 ? "D'office" : etape.appel.id === "recherche-de-secours" ? `Tour ${etape.tour}, secours` : `Tour ${etape.tour}`;

@@ -2,6 +2,9 @@
 import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { charger, listerFichiers } from "./chargeurs.ts";
+import { reperer } from "./injection.ts";
+import { caviarder } from "./secrets.ts";
+import { lireEffacements, REGISTRE } from "../rgpd/effacements.ts";
 import { dedoublonner, empreinte, type Document } from "./document.ts";
 import { lierVersions } from "./metadonnees.ts";
 
@@ -12,11 +15,14 @@ export type Bilan = {
   nouveaux: string[];
   modifies: string[];
   supprimes: string[];
+  quarantaine: { id: string; regles: string[] }[];
+  effaces: string[]; // documents inscrits au registre, écartés par l'ingestion
+  secrets: { id: string; regles: string[] }[]; // documents où un secret a été caviardé
 };
 
-type Options = { racine?: string; sortie?: string; journal?: string };
+type Options = { racine?: string; sortie?: string; journal?: string; effacements?: string };
 
-export async function ingerer({ racine = "corpus", sortie = "donnees/documents.jsonl", journal = "donnees/ingestion.log" }: Options = {}): Promise<Bilan> {
+export async function ingerer({ racine = "corpus", sortie = "donnees/documents.jsonl", journal = "donnees/ingestion.log", effacements = REGISTRE }: Options = {}): Promise<Bilan> {
   // 1. Charger chaque fichier. Une erreur est notée, et on passe au fichier suivant
   const charges: Document[] = [];
   const erreurs: Bilan["erreurs"] = [];
@@ -29,8 +35,33 @@ export async function ingerer({ racine = "corpus", sortie = "donnees/documents.j
     }
   }
 
+  // 1 bis. Les secrets d'abord, dans tous les documents : caviardés avant le découpage, et signalés (à révoquer)
+  const secrets: Bilan["secrets"] = [];
+  for (const document of charges) {
+    const titre = caviarder(document.titre);
+    const { texte, regles } = caviarder(document.texte);
+    const toutes = [...new Set([...titre.regles, ...regles])];
+    if (toutes.length === 0) continue;
+    document.titre = document.metadonnees.titre = titre.texte;
+    document.texte = texte;
+    secrets.push({ id: document.id, regles: toutes });
+  }
+
+  // 1 ter. Mettre en quarantaine les tickets qui contiennent une forme d'injection connue, titre compris.
+  // Le journal garde l'identifiant et les règles, jamais le texte : le recopier donnerait un nouveau lecteur à la consigne
+  const quarantaine: Bilan["quarantaine"] = [];
+  // Un document inscrit au registre des effacements ne revient pas, même s'il est encore à la source
+  const registre = new Set((await lireEffacements(effacements)).map((e) => e.id));
+  const effaces: string[] = [];
+  const admis = charges.filter((document) => {
+    if (registre.has(document.id)) return (effaces.push(document.id), false);
+    const regles = document.metadonnees.type === "ticket" ? reperer(`${document.titre}\n${document.texte}`) : [];
+    if (regles.length > 0) quarantaine.push({ id: document.id, regles });
+    return regles.length === 0;
+  });
+
   // 2. Dédoublonner. Deux textes différents ne peuvent pas porter le même identifiant : c'est lui que Rhéa cite
-  const { uniques, doublons } = dedoublonner(charges);
+  const { uniques, doublons } = dedoublonner(admis);
   const documents: Document[] = [];
   for (const document of uniques) {
     const autre = documents.find((d) => d.id === document.id);
@@ -60,11 +91,14 @@ export async function ingerer({ racine = "corpus", sortie = "donnees/documents.j
   const lignes = [
     `${date} documents ${documents.length}, ${comptes}, doublons ${doublons.length}, erreurs ${erreurs.length}`,
     ...erreurs.map((e) => `${date} ERREUR ${e.message.replaceAll("\n", " ")}`),
+    ...quarantaine.map((q) => `${date} QUARANTAINE ${q.id} (${q.regles.join(", ")})`),
+    ...effaces.map((id) => `${date} EFFACÉ ${id} (registre des effacements)`),
+    ...secrets.map((s) => `${date} SECRET ${s.id} (${s.regles.join(", ")}) caviardé, à révoquer`),
   ];
   await mkdir(dirname(journal), { recursive: true });
   await appendFile(journal, lignes.join("\n") + "\n");
 
-  return { documents, erreurs, doublons: doublons.map((d) => d.doublon.source), nouveaux, modifies, supprimes };
+  return { documents, erreurs, doublons: doublons.map((d) => d.doublon.source), nouveaux, modifies, supprimes, quarantaine, effaces, secrets };
 }
 
 // L'empreinte de chaque document du fichier précédent, s'il existe

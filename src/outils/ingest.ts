@@ -14,6 +14,9 @@ console.log(`${documents.length} documents écrits dans donnees/documents.jsonl 
 console.log(`  nouveaux : ${nouveaux.length}${detail(nouveaux)}, modifiés : ${modifies.length}${detail(modifies)}, ` +
   `supprimés : ${supprimes.length}${detail(supprimes)}, inchangés : ${inchanges}`);
 for (const source of bilan.doublons) console.log(`  Doublon écarté : ${source}`);
+for (const { id, regles } of bilan.quarantaine) console.log(` En quarantaine : ${id} (${regles.join(", ")})`);
+for (const id of bilan.effaces) console.log(` Effacé : ${id}, écarté par le registre des effacements`);
+for (const { id, regles } of bilan.secrets) console.log(` Secret caviardé : ${id} (${regles.join(", ")}), à révoquer auprès de son service`);
 
 // Une erreur n'arrête pas l'ingestion, mais elle se voit : message, journal et code de sortie
 for (const { message } of bilan.erreurs) console.error(`  Erreur : ${message}`);

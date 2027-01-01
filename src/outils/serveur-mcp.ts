@@ -4,11 +4,13 @@
 // Lancement (par le client, depuis la racine du projet) : node --env-file=.env src/outils/serveur-mcp.ts
 // Pas npm run : npm écrit ses propres lignes sur la sortie standard avant de lancer le script
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { pourLeTerminal } from "../ingestion/secrets.ts";
 import { chercherDocuments } from "../agent/chercher.ts";
 import { calculerIndemniteKm } from "../agent/outils-rh.ts";
 import { pool } from "../db.ts";
 import { PASSAGES_DEMANDES } from "../generation/prompt.ts";
 import { creerServeurMcp } from "../mcp/serveur.ts";
+import { profilDeSession } from "../recherche/droits.ts";
 import { aujourdhui, trouverPassages } from "../recherche/passages.ts";
 
 // Une bibliothèque qui écrirait avec console.log (un avertissement, une barre de progression) casserait le protocole
@@ -16,11 +18,11 @@ console.log = console.error;
 
 // Les outils de lecture qui ne dépendent d'aucun salarié : la recherche, le calcul d'indemnité. Le solde et le profil
 // demanderaient de savoir qui est au bout ; le ticket, son accord
-const outils = [chercherDocuments((requete, date) => trouverPassages(pool, requete, PASSAGES_DEMANDES, date)), calculerIndemniteKm()];
+const outils = [chercherDocuments((requete, date) => trouverPassages(pool, requete, PASSAGES_DEMANDES, "salarie", date)), calculerIndemniteKm()];
 
 // serveStdio sert les deux générations du protocole : la révision 2026-07-28, où chaque requête porte sa version, et
 // les précédentes, jusqu'à 2025-11-25, où le client commence par une poignée de main (initialize)
-serveStdio(() => creerServeurMcp(outils, () => ({ date: aujourdhui() })), {
-  onerror: (erreur) => console.error("Serveur MCP :", erreur),
+serveStdio(() => creerServeurMcp(outils, () => ({ date: aujourdhui(), profil: "salarie" })), {
+  onerror: (erreur) => console.error("Serveur MCP :", pourLeTerminal(erreur)),
 });
 console.error("Rhéa écoute en MCP sur stdio (outils : chercher_documents, calculer_indemnite_km)");

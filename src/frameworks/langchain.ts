@@ -86,7 +86,7 @@ export class RetrieverRhea extends BaseRetriever {
     this.date = date;
   }
   async _getRelevantDocuments(question: string): Promise<Document[]> {
-    const resultats = await trouverPassages(this.pool, question, this.k, this.date);
+    const resultats = await trouverPassages(this.pool, question, this.k, "salarie", this.date);
     return resultats.map(versDocument);
   }
 }

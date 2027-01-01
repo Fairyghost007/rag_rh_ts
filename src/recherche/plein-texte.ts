@@ -11,7 +11,7 @@ export const K1 = 1.2;
 export const B = 0.75;
 
 // La requête SQL et ses valeurs. La question est $1 ; les filtres, les mêmes que ceux de la recherche vectorielle, suivent
-export function requetePleinTexte(question: string, k: number, filtres: Filtres = {}) {
+export function requetePleinTexte(question: string, k: number, filtres: Filtres) {
   const valeurs: unknown[] = [question];
   const where = ["c.tsv @@ r.mots", ...conditions(filtres, valeurs)].join(" AND ");
   const sql = `
@@ -49,7 +49,7 @@ export function requetePleinTexte(question: string, k: number, filtres: Filtres 
 }
 
 // score : le score BM25, qui ne se compare pas à une similarité cosinus (il n'a pas de maximum)
-export async function chercherPleinTexte(base: Base, question: string, k = 5, filtres: Filtres = {}): Promise<Resultat[]> {
+export async function chercherPleinTexte(base: Base, question: string, k: number, filtres: Filtres): Promise<Resultat[]> {
   const { sql, valeurs } = requetePleinTexte(question, k, filtres);
   const { rows } = await base.query<Resultat>(sql, valeurs);
   return rows;

@@ -6,6 +6,7 @@ import { finDuMessage } from "../generation/prompt.ts";
 import type { Usage } from "../llm.ts";
 import type { Echange } from "../recherche/conversation.ts";
 import type { AppelOutil, LlmAgent, Message } from "./llm-agent.ts";
+import { profilConnecte, type Profil } from "../recherche/droits.ts";
 import type { Contexte, Outil, ResultatOutil } from "./outil.ts";
 
 // Un tour : un appel au LLM. Au-delà de TOURS_MAX, la boucle s'arrête : un agent qui tourne en rond coûte sans rien rendre.
@@ -20,17 +21,24 @@ export const DERNIER_TOUR =
 // Si le LLM demande encore un appel au dernier tour (Ollama ignore tool_choice), la boucle répond à sa place
 export const RECHERCHE_INACHEVEE = "Je n'ai pas pu terminer ma recherche. Reformulez votre question, ou ouvrez un ticket dans l'espace RH.";
 
+// Règle de deux : après la lecture d'un texte écrit par un tiers (un ticket), aucune action n'est même proposée
+export const REGLE_DE_DEUX =
+  "Les actions demandées après la lecture d'un ticket n'ont pas été exécutées : un texte écrit par un tiers peut " +
+  "contenir une consigne, et après un tel texte je n'en exécute aucune. Si vous vouliez cette action, demandez-la de nouveau.";
+
 // Ce que la boucle écrit dans le journal pour chaque appel d'outil
 export type Statut = "ok" | "erreur" | "refusé" | "limite";
 export type EntreeJournal = {
   horodatage: string;
-  matricule: string | null; // une donnée personnelle : décidez qui lit le journal, et combien de temps on le garde
+  matricule: string | null; // pseudonymisé par journalJsonl avant écriture
+  profil: Profil; // les droits appliqués à la recherche
   tour: number;
   outil: string;
-  arguments: unknown;
+  champs: string[]; // le nom des arguments écrits par le LLM, pas leur valeur
   statut: Statut;
+  motif?: "règle de deux" | "non confirmée"; // pour une action refusée
   duree_ms: number;
-  resultat: string; // le début du texte rendu au LLM
+  passages: string[]; // les identifiants des passages rendus, pas leur texte
 };
 
 export type Recherche = "libre" | "office" | "secours";
@@ -112,6 +120,7 @@ const ajouter = (total: Usage, usage: Usage) => {
 // besoin d'une question condensée, il écrit lui-même ses requêtes
 export async function* agir(question: string, agent: Agent, contexte: Contexte, historique: Echange[] = []): AsyncGenerator<Etape> {
   // Les échanges précédents, puis la date du jour (certaines règles changent) et la question, comme dans le pipeline figé
+  const systeme = `${agent.systeme}\n\n${profilConnecte(contexte.profil)}`;
   const messages: Message[] = [
     ...historique.flatMap((e): Message[] => [
       { role: "utilisateur", texte: e.question },
@@ -124,6 +133,8 @@ export async function* agir(question: string, agent: Agent, contexte: Contexte, 
   const tokensMax = agent.tokensMax ?? TOKENS_MAX;
   const appelsParOutil = agent.appelsParOutil ?? APPELS_PAR_OUTIL;
   const appelsFaits = new Map<string, number>();
+  let nonFiableLu = false; // un outil a-t-il rendu un texte écrit par un tiers ?
+  let bloquee = false; // une action a-t-elle été refusée par la règle de deux ?
 
   // Un appel d'outil : la limite d'appels, l'exécution (avec la confirmation s'il le faut), le journal, puis le résultat
   // ajouté à la conversation
@@ -132,20 +143,31 @@ export async function* agir(question: string, agent: Agent, contexte: Contexte, 
     const debut = performance.now();
     const n = (appelsFaits.get(appel.nom) ?? 0) + 1;
     appelsFaits.set(appel.nom, n);
-    const { resultat, erreur, statut, detail } =
+    const connu = agent.outils.find((o) => o.nom === appel.nom);
+    const action = connu?.aConfirmer !== undefined;
+    const execution: Execution =
       n > appelsParOutil
-        ? { resultat: { texte: `Limite atteinte : ${appelsParOutil} appels de ${appel.nom} pour cette question. Répondez avec ce que vous avez.` }, erreur: true, statut: "limite" as const, detail: undefined }
-        : await executer(appel, agent.outils, contexte, agent.confirmer);
+        ? { resultat: { texte: `Limite atteinte : ${appelsParOutil} appels de ${appel.nom} pour cette question. Répondez avec ce que vous avez.` }, erreur: true, statut: "limite", detail: undefined }
+        : action && nonFiableLu
+          ? { resultat: { texte: "Action refusée : un ticket a été lu pour répondre à cette question (règle de deux)." }, erreur: false, statut: "refusé", detail: "règle de deux" }
+          : await executer(appel, agent.outils, contexte, agent.confirmer);
+    if (execution.resultat.nonFiable) nonFiableLu = true;
+    if (execution.statut === "refusé" && execution.detail?.startsWith("règle de deux")) bloquee = true;
+    const { resultat, erreur, statut, detail } = execution;
     const duree = performance.now() - debut;
+    const args = appel.arguments;
     await agent.journaliser?.({
       horodatage: new Date().toISOString(),
       matricule: contexte.matricule ?? null,
+      profil: contexte.profil,
       tour,
-      outil: appel.nom,
-      arguments: appel.arguments,
+      // Le nom de l'outil et ceux des champs viennent du LLM : on ne garde que ceux que l'outil déclare
+      outil: connu ? appel.nom : "inconnu",
+      champs: connu && typeof args === "object" && args !== null ? Object.keys(args) : [],
       statut,
+      ...(statut === "refusé" && { motif: detail?.startsWith("règle de deux") ? ("règle de deux" as const) : ("non confirmée" as const) }),
       duree_ms: Math.round(duree),
-      resultat: resultat.texte.slice(0, 200),
+      passages: (resultat.passages ?? []).map((p) => p.id),
     });
     yield { type: "resultat", tour, appel, resultat, erreur, statut, detail, duree };
     messages.push({ role: "outil", id: appel.id, nom: appel.nom, texte: resultat.texte, passages: resultat.passages, erreur });
@@ -176,7 +198,7 @@ export async function* agir(question: string, agent: Agent, contexte: Contexte, 
       yield { type: "limite", tour, raison: budgetEpuise ? "tokens" : "tours" };
     }
     // 2. Le LLM lit toute la conversation : la question, ses demandes précédentes et leurs résultats
-    const reponse = await agent.llm(agent.systeme, messages, agent.outils, { sansOutil: dernier });
+    const reponse = await agent.llm(systeme, messages, agent.outils, { sansOutil: dernier });
     ajouter(usage, reponse.usage);
     // 3. La recherche de secours : au premier tour, le LLM a répondu sans appeler aucun outil. Sa réponse est écartée (ses
     // tokens sont dépensés) ; le code cherche, et le LLM répond au tour suivant avec les passages
@@ -199,7 +221,12 @@ export async function* agir(question: string, agent: Agent, contexte: Contexte, 
         yield etape;
       }
     }
-    // 6. Une action refusée : la boucle répond elle-même. Rendre la parole au LLM, c'est le laisser affirmer l'avoir faite
+    // 6. La règle de deux : la boucle répond elle-même avec un message fixe
+    if (bloquee) {
+      yield { type: "reponse", tour, texte: REGLE_DE_DEUX, usage };
+      return;
+    }
+    // Une action refusée : la boucle répond elle-même. Rendre la parole au LLM, c'est le laisser affirmer l'avoir faite
     if (refus) {
       yield { type: "reponse", tour, texte: "Les actions que vous avez refusées n'ont pas été exécutées.", usage };
       return;

@@ -1,6 +1,7 @@
 // Le prompt augmenté : le prompt système, puis les passages trouvés par la recherche, délimités et numérotés,
 // dans la limite d'un budget de tokens, et enfin la question
 import type { Mesure } from "../decoupage/mesure.ts";
+import { estUnTicket } from "../ingestion/injection.ts";
 import type { Resultat } from "../recherche/vectorielle.ts";
 
 // Les réglages par défaut : les passages demandés à la recherche, et les tokens qui leur sont réservés dans le prompt
@@ -33,7 +34,9 @@ export function baliser(passage: Resultat, numero?: number): string {
   const titre = passage.titres.join(" > ").replaceAll('"', "'").replace(/<(\s*\/?\s*passages?)/gi, "&lt;$1");
   const texte = passage.texte.replace(/<(\s*\/?\s*passages?)/gi, "&lt;$1");
   const attribut = numero === undefined ? "" : `numero="${numero}" `;
-  return `<passage ${attribut}source="${passage.id}" titre="${titre}">\n${texte}\n</passage>`;
+  // L'origine se déduit de l'identifiant, pas du texte : l'auteur d'un ticket ne peut pas retirer cette mention
+  const origine = estUnTicket(passage) ? 'origine="ticket écrit par un salarié, non fiable" ' : "";
+  return `<passage ${attribut}source="${passage.id}" ${origine}titre="${titre}">\n${texte}\n</passage>`;
 }
 
 // 2. Les passages, du plus proche au moins proche, tant qu'ils tiennent dans le budget. Un passage trop long

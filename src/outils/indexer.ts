@@ -7,6 +7,7 @@ import { parseArgs } from "node:util";
 import { texteAVectoriser } from "../decoupage/contexte.ts";
 import { lireChunks, lireDocuments } from "../decoupage/corpus.ts";
 import { pool } from "../db.ts";
+import { protegerChunks } from "../recherche/droits.ts";
 import { nomDuModele, vectoriser } from "../embeddings/fournisseurs.ts";
 import { dateDeFin, empreintes, insererParLots, ligne, metadonnees } from "../stockage/chunks.ts";
 import { mettreAJour, planifier, supprimer, type Empreintes } from "../stockage/incremental.ts";
@@ -95,6 +96,7 @@ try {
     await basculer(client);
     await ecrireIndexation(client, { modele, dimension, stockage });
   }
+  await protegerChunks(client);
   await client.query("COMMIT");
 } catch (erreur) {
   await client.query("ROLLBACK").catch(() => {}); // c'est la première erreur qui explique l'échec

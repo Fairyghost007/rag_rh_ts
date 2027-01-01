@@ -1,6 +1,7 @@
 // Les chargeurs : chaque fichier du corpus devient un ou plusieurs documents au format commun
 import { readdir, readFile } from "node:fs/promises";
-import { extname, join } from "node:path";
+import { dirname, extname, join } from "node:path";
+import { lireAnnuaire, masquer } from "../rgpd/minimisation.ts";
 import { normaliser, type Document } from "./document.ts";
 import { htmlVersMarkdown } from "./html.ts";
 import { separerEntete } from "./markdown.ts";
@@ -52,9 +53,11 @@ export async function charger(chemin: string): Promise<Document[]> {
     case ".json": {
       // Un fichier de tickets : un document par ticket clos qui a une réponse
       const tickets = (await chargerTickets(chemin)).filter((t) => t.statut === "clos" && t.reponse);
+      const noms = await lireAnnuaire(join(dirname(dirname(chemin)), "soldes", "soldes.sql"));
       return tickets.map((t) => {
-        const texte = normaliser(texteDuTicket(t)); // les données personnelles se cherchent dans le texte normalisé
-        return document(`${chemin}#${t.id}`, texte, metadonneesDuTicket(t, texte));
+        const texte = masquer(normaliser(texteDuTicket(t)), noms).texte; // minimisation avant le découpage
+        const brut = metadonneesDuTicket(t, texte) as Record<string, unknown>;
+        return document(`${chemin}#${t.id}`, texte, { ...brut, titre: masquer(String(brut.titre), noms).texte });
       });
     }
     default:

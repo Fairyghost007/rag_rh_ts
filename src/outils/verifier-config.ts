@@ -4,6 +4,7 @@ import Groq from "groq-sdk";
 import { config } from "../config.ts";
 import { pool } from "../db.ts";
 import { vectoriser } from "../embeddings/fournisseurs.ts";
+import { destinations } from "../rgpd/localisation.ts";
 
 async function verifier(nom: string, test: () => Promise<string>) {
   try {
@@ -26,8 +27,12 @@ console.log(`Génération : ${config.LLM_PROVIDER}, modèle ${config.LLM_MODEL}`
 console.log(`Embeddings : ${config.EMBEDDING_PROVIDER}, modèle ${config.EMBEDDING_MODEL}`);
 console.log(
   `Clés       : Groq ${presence(config.GROQ_API_KEY)}, ` +
-    `Jina ${presence(config.JINA_API_KEY)}, Voyage ${presence(config.VOYAGE_API_KEY)}\n`,
+    `Jina ${presence(config.JINA_API_KEY)}, Gemini ${presence(config.GEMINI_API_KEY)}, Voyage ${presence(config.VOYAGE_API_KEY)}\n`,
 );
+
+console.log("Où partent les données :");
+for (const d of destinations(config)) console.log(` ${d.locale ? "ici " : "DEHORS"} ${d.brique} : ${d.ou}`);
+console.log("");
 
 // 1. Le modèle qui rédige les réponses existe-t-il, et la clé y donne-t-elle accès ?
 // On cherche dans la liste : certains identifiants Groq contiennent une barre oblique.

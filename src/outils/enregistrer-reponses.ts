@@ -48,7 +48,7 @@ for (const q of await lireJeu()) {
     q.question,
     {
       chercher: async (question, date) => {
-        espion.trouves = await trouverPassages(pool, question, k, date, reglages, outils);
+        espion.trouves = await trouverPassages(pool, question, k, "salarie", date, reglages, outils);
         return espion.trouves;
       },
       generer: (prompt, signal) => {
@@ -58,6 +58,7 @@ for (const q of await lireJeu()) {
       systeme,
       budget,
       date: () => q.date ?? jour,
+      profil: "salarie",
       // Une question de suite est condensée avec son historique, comme dans la page de chat
       condenser: reglages.condensation
         ? async (question, historique) => {

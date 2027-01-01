@@ -9,6 +9,7 @@ import { parseArgs } from "node:util";
 import { pool } from "../db.ts";
 import { nomDuModele, vectoriser } from "../embeddings/fournisseurs.ts";
 import { creerLlm } from "../llm.ts";
+import { NIVEAUX, profilDeSession } from "../recherche/droits.ts";
 import { extraireFiltres } from "../recherche/filtres-extraits.ts";
 import { chercherHybride } from "../recherche/hybride.ts";
 import { chercherPleinTexte, requetePleinTexte } from "../recherche/plein-texte.ts";
@@ -32,6 +33,7 @@ const { values, positionals } = parseArgs({
     mode: { type: "string", default: "vectorielle" }, // vectorielle, plein-texte ou hybride
     vocabulaire: { type: "boolean", default: false },
     "filtres-extraits": { type: "boolean", default: false },
+    matricule: { type: "string" }, // le profil vient de l'annuaire, jamais de la question
   },
 });
 const question = positionals[0] ?? "Combien de jours de télétravail par semaine ?";
@@ -40,7 +42,8 @@ if (!Number.isInteger(k) || k < 1) {
   console.error(`--k attend un nombre entier positif, pas « ${values.k} »`);
   process.exit(1);
 }
-const filtres: Filtres = { sites: values.site, types: values.type, langue: values.langue };
+const profil = await profilDeSession(pool, values.matricule);
+const filtres: Filtres = { acces: NIVEAUX[profil], sites: values.site, types: values.type, langue: values.langue };
 const mode = values.mode as Reglages["mode"];
 if (!MODES.includes(mode)) {
   console.error(`--mode attend ${MODES.join(", ")}, pas « ${values.mode} »`);
@@ -91,7 +94,7 @@ const resultats = pleinTexte
   : mode === "hybride"
     ? await chercherHybride(client, motsCles, vecteur, k, filtres, RECHERCHE) // les poids de Rhéa
     : await chercher(client, vecteur, k, filtres);
-console.log(`« ${question} »  ${mode}  ${JSON.stringify(filtres)}`);
+console.log(`« ${question} »  ${mode}  profil ${profil} ${JSON.stringify(filtres)}`);
 console.log(`${resultats.length} chunks sur ${k} demandés, en ${(performance.now() - debut).toFixed(1)} ms\n`);
 for (const { id, score, texte } of resultats) console.log(`  ${score.toFixed(3)}  ${id.padEnd(16)} ${apercu(texte)}…`);
 

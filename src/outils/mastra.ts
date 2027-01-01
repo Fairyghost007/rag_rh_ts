@@ -8,15 +8,16 @@ import { pool } from "../db.ts";
 import { agentMastra, reglagesMastra } from "../frameworks/mastra.ts";
 import { finDuMessage, PASSAGES_DEMANDES } from "../generation/prompt.ts";
 import { lirePromptSysteme } from "../generation/systeme.ts";
+import { profilDeSession } from "../recherche/droits.ts";
 import { aujourdhui, trouverPassages } from "../recherche/passages.ts";
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { date: { type: "string", default: aujourdhui() } } });
 const question = positionals.join(" ");
 if (!question) throw new Error('Posez une question : npm run mastra -- "Combien de jours de télétravail par semaine ?"');
 
-const recherche = chercherDocuments((requete, date) => trouverPassages(pool, requete, PASSAGES_DEMANDES, date));
+const recherche = chercherDocuments((requete, date) => trouverPassages(pool, requete, PASSAGES_DEMANDES, "salarie", date));
 const systeme = await lirePromptSysteme("prompts/rhea-agent.md");
-const agent = agentMastra([recherche], { date: values.date }, systeme.texte);
+const agent = agentMastra([recherche], { date: values.date, profil: "salarie" }, systeme.texte);
 
 try {
   const debut = performance.now();

@@ -18,7 +18,7 @@ import type { Resultat } from "../src/recherche/vectorielle.ts";
 
 const usage = { entree: 100, enCache: 0, sortie: 10 };
 const faq: Resultat = { id: "FAQ-RH#2", document: "FAQ-RH", titres: ["FAQ RH de Kalyo", "Télétravail"], texte: "Jusqu'à trois jours par semaine.", score: 0.888 };
-const contexte = { date: "2026-10-13" };
+const contexte = { date: "2026-10-13", profil: "salarie" as const };
 
 // Un faux LLM : il rend, tour après tour, les réponses du scénario, et garde une copie de la conversation reçue
 function fauxLlm(...scenario: Partial<ReponseAgent>[]) {
@@ -256,10 +256,18 @@ test("agir avance le dernier tour quand le budget de tokens est épuisé", async
 
 test("journalJsonl ajoute une ligne JSON par appel, dans le fichier du jour", async () => {
   const dossier = await mkdtemp(join(tmpdir(), "journal-"));
-  const ecrire = journalJsonl(dossier);
-  const entree: EntreeJournal = { horodatage: "2026-10-13T12:00:00.000Z", matricule: "K0101", tour: 1, outil: "consulter_solde", arguments: {}, statut: "ok", duree_ms: 3, resultat: "Solde…" };
+  const ecrire = journalJsonl(dossier, { cle: join(dossier, "cle") });
+  const entree: EntreeJournal = {
+    horodatage: "2026-10-13T12:00:00.000Z", matricule: "K0101", profil: "salarie",
+    tour: 1, outil: "consulter_solde", champs: [], statut: "ok", duree_ms: 3, passages: ["ORGANIGRAMME-K0101#1"],
+  };
   await ecrire(entree);
   await ecrire({ ...entree, tour: 2 });
-  const lignes = (await readFile(join(dossier, "agent-2026-10-13.jsonl"), "utf8")).trim().split("\n");
-  assert.deepEqual(lignes.map((l) => JSON.parse(l).tour), [1, 2]);
+  const brut = await readFile(join(dossier, "agent-2026-10-13.jsonl"), "utf8");
+  const lignes = brut.trim().split("\n").map((l) => JSON.parse(l));
+  assert.deepEqual(lignes.map((l) => l.tour), [1, 2]);
+  assert.doesNotMatch(brut, /K0101/);
+  assert.match(lignes[0].salarie, /^[0-9a-f]{16}$/);
+  assert.equal(lignes[0].salarie, lignes[1].salarie);
+  assert.deepEqual(lignes[0].passages, [`ORGANIGRAMME-${lignes[0].salarie}#1`]);
 });

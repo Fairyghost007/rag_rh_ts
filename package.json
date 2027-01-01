@@ -67,7 +67,9 @@
     "organigramme": "tsx --env-file=.env src/outils/organigramme.ts",
     "sql": "tsx --env-file=.env src/outils/sql.ts",
     "scans": "tsx --env-file=.env src/outils/scans.ts",
-    "note-de-frais": "tsx --env-file=.env src/outils/note-de-frais.ts"
+    "note-de-frais": "tsx --env-file=.env src/outils/note-de-frais.ts",
+    "effacer": "tsx --env-file=.env src/outils/effacer.ts",
+    "eval:attaques": "tsx --env-file=.env src/outils/attaquer.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.112",

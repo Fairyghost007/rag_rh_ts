@@ -26,7 +26,7 @@ const enveloppe = (version = "2026-07-28") => ({
 // Un client minimal : il envoie une requête et attend la réponse qui porte le même identifiant
 async function connecter() {
   const [client, transport] = InMemoryTransport.createLinkedPair();
-  serveStdio(() => creerServeurMcp([recherche], () => ({ date: "2026-10-13" })), { transport });
+  serveStdio(() => creerServeurMcp([recherche], () => ({ date: "2026-10-13", profil: "salarie" })), { transport });
   const attentes = new Map<number, (message: any) => void>();
   client.onmessage = (message: any) => attentes.get(message.id)?.(message);
   await client.start();
@@ -80,5 +80,5 @@ test("un client d'une révision précédente se connecte par la poignée de main
 
 test("un outil qui agit ne s'expose pas par le serveur MCP", () => {
   const action = definirOutil({ nom: "envoyer", description: "", parametres: z.object({}), aConfirmer: () => "envoyer", executer: async () => ({ texte: "" }) });
-  assert.throws(() => creerServeurMcp([action], () => ({ date: "2026-10-13" })), /agit/);
+  assert.throws(() => creerServeurMcp([action], () => ({ date: "2026-10-13", profil: "salarie" })), /agit/);
 });

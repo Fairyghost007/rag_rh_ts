@@ -51,7 +51,7 @@ export function systemeMaison(pool: pg.Pool, systeme: PromptSysteme): Systeme {
     const evenements = repondreEnFlux(
       question,
       {
-        chercher: (q, d) => trouverPassages(pool, q, PASSAGES_DEMANDES, d, RECHERCHE, outils),
+        chercher: (q, d) => trouverPassages(pool, q, PASSAGES_DEMANDES, "salarie", d, RECHERCHE, outils),
         generer: (prompt, signal) => {
           lus = prompt.passages; // les passages que le LLM lira
           return generer(prompt, signal);
@@ -59,6 +59,7 @@ export function systemeMaison(pool: pg.Pool, systeme: PromptSysteme): Systeme {
         systeme,
         budget: BUDGET_PASSAGES,
         date: () => date,
+        profil: "salarie",
         condenser: (q, h) => condenser(q, h, llm),
       },
       undefined,

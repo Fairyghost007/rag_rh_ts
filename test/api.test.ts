@@ -23,6 +23,7 @@ const dependances = (generer: GenerateurEnFlux, score = 0.888, budget = 1500): D
   systeme: { version: "1", texte: "Tu es Rhéa.", empreinte: "abcd1234" },
   budget,
   date: () => "2026-10-05",
+  profil: "salarie",
 });
 async function evenements(flux: AsyncGenerator<Evenement>) {
   const liste: Evenement[] = [];
@@ -91,7 +92,7 @@ test("repondreEnFlux condense une question de suite, cherche la question autonom
 
 // Un serveur de test sur un port libre, arrêté à la fin
 async function avecServeur(d: Dependances, essai: (adresse: string) => Promise<void>) {
-  const serveur = creerServeur(d);
+  const serveur = creerServeur({ ...d, profil: async () => "salarie" });
   await new Promise<void>((pret) => serveur.listen(0, "127.0.0.1", pret));
   try {
     await essai(`http://127.0.0.1:${(serveur.address() as AddressInfo).port}`);
@@ -99,7 +100,7 @@ async function avecServeur(d: Dependances, essai: (adresse: string) => Promise<v
     serveur.close();
   }
 }
-const ENTETES_JSON = { "Content-Type": "application/json" };
+const ENTETES_JSON = { "Content-Type": "application/json", "X-Matricule": "K0101" };
 
 test("le serveur répond en flux à POST /ask, refuse une question vide et sert la page de chat", async () => {
   await avecServeur(dependances(llm({ type: "texte", texte: "Trois jours [1]." }, { type: "fin", usage })), async (adresse) => {

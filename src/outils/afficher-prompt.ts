@@ -24,7 +24,7 @@ if (!question || !Number.isInteger(k) || k < 1 || !Number.isInteger(budget) || b
 }
 
 const systeme = await lirePromptSysteme();
-const resultats = await trouverPassages(pool, question, k, values.date);
+const resultats = await trouverPassages(pool, question, k, "salarie", values.date);
 await pool.end();
 const prompt = assembler(question, resultats, { systeme: systeme.texte, budget, mesure: estimerTokens, date: values.date });
 

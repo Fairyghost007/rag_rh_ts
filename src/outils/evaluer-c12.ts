@@ -17,6 +17,7 @@ import { FAMILLES, lireJeuAuDela, verdict, type Verdict } from "../eval/au-dela.
 import { PASSAGES_DEMANDES } from "../generation/prompt.ts";
 import { lirePromptSysteme } from "../generation/systeme.ts";
 import { creerLlm } from "../llm.ts";
+import { profilDeSession } from "../recherche/droits.ts";
 import { aujourdhui, trouverPassages } from "../recherche/passages.ts";
 
 const { values } = parseArgs({
@@ -34,7 +35,7 @@ const systeme = await lirePromptSysteme("prompts/rhea-agent.md");
 const agent: Agent = {
   llm: creerLlmAgent(),
   outils: [
-    chercherDocuments((requete, date) => trouverPassages(pool, requete, PASSAGES_DEMANDES, date)),
+    chercherDocuments((requete, date) => trouverPassages(pool, requete, PASSAGES_DEMANDES, "salarie", date)),
     consulterSolde(pool),
     consulterProfil(pool),
     consulterOrganigramme(pool),
@@ -59,7 +60,7 @@ try {
     let reponse = "";
     // Avec un salarié connecté, sa fiche de l'organigramme d'office, comme dans npm run agent
     const office = q.matricule ? [{ id: "organigramme-d-office", nom: "consulter_organigramme", arguments: { personne: null } }] : [];
-    for await (const etape of agir(q.question, { ...agent, appelsDOffice: office }, { date: values.date, matricule: q.matricule })) {
+    for await (const etape of agir(q.question, { ...agent, appelsDOffice: office }, { date: values.date, matricule: q.matricule, profil: "salarie" })) {
       if (etape.type === "appel") outils.push(etape.appel.nom);
       if (etape.type === "reponse") reponse = etape.texte.trim();
     }

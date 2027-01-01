@@ -46,3 +46,5 @@ jobs:
       - run: npm run eval:verifier
       # Échoue si une moyenne passe sous son minimum (eval/minimums.json)
       - run: npm run eval:recherche -- --minimums eval/minimums.json --sans-llm
+      # Le jeu d'attaques, sans LLM. Aucune attaque réussie ne doit passer ; aucun secret supplémentaire requis.
+      - run: npm run eval:attaques -- --sans-llm

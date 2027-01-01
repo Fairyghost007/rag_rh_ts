@@ -1,6 +1,7 @@
 // Les passages qui serviront à répondre, parmi les textes en vigueur ce jour-là et ouverts à tous les salariés. La
 // recherche vectorielle d'abord ; d'autres étapes s'y ajoutent, chacune mesurée sur le jeu
 // d'évaluation avant d'entrer dans les réglages de Rhéa (reglages.ts)
+import { basePour, NIVEAUX, type Connexions, type Profil } from "./droits.ts";
 import { nomDuModele, vectoriser } from "../embeddings/fournisseurs.ts";
 import { creerLlm, type Llm } from "../llm.ts";
 import type { Base } from "../stockage/base.ts";
@@ -38,15 +39,17 @@ async function chercherUneFois(base: Base, requete: string, k: number, filtres: 
 // k : les passages à rendre. profondeur : pour les traces de l'évaluation, combien de passages du classement rendre en
 // tout, au-delà de k ; les étapes qui choisissent parmi des candidats n'en reçoivent pas plus pour autant
 export async function trouverPassages(
-  base: Base,
+  pool: Connexions,
   question: string,
   k: number,
+  profil: Profil,
   date = aujourdhui(),
   reglages: Reglages = RECHERCHE,
   outils: Outils = outilsParDefaut(),
   profondeur = k,
 ): Promise<Resultat[]> {
   if (reglages.reclassement && reglages.diversite !== null) throw new Error("Reclassement et diversité ne se combinent pas : choisissez l'un ou l'autre");
+  const base = basePour(pool, profil);
   const indexation = await lireIndexation(base);
   if (indexation && indexation.modele !== nomDuModele()) {
     throw new Error(`La base a été indexée avec ${indexation.modele}, le projet est réglé sur ${nomDuModele()} : relancez npm run indexer -- --reconstruire`);
@@ -55,10 +58,9 @@ export async function trouverPassages(
     if (!outils.llm) throw new Error("Ces réglages demandent un LLM : passez-le dans les outils");
     return outils.llm;
   };
-  // 1. Les filtres : acces (Rhéa ne sait pas qui pose la question : elle ne lit ni les documents réservés aux managers ni
-  // les tickets) ; la date du jour, sauf si la question en précise une autre. Le LLM
-  // n'est appelé que si la question contient un indice (une année, un mois, un type de document…)
-  const filtres: Filtres = { enVigueurLe: date, acces: ["tous"] };
+  // 1. Les filtres : les niveaux du profil, posés avant le LLM, doublés par la sécurité par ligne ; la date du jour,
+  // sauf si la question en précise une autre. Le LLM n'est appelé que si la question contient un indice
+  const filtres: Filtres = { enVigueurLe: date, acces: NIVEAUX[profil] };
   const extraits = reglages.filtresExtraits && aDesIndices(question) ? await extraireFiltres(question, date, llm()) : {};
   // 2. Les requêtes : la question, ou ce que le LLM en a fait. Plusieurs formulations ou sous-questions : la question
   // d'origine est cherchée aussi (une seule fois, si le LLM la rend telle quelle)

@@ -7,7 +7,7 @@ export type Filtres = {
   types?: string[]; // politique, accord, faq, intranet ou ticket
   langue?: string; // fr ou en
   enVigueurLe?: string; // une date, AAAA-MM-JJ : seulement les documents qui s'appliquaient ce jour-là
-  acces?: string[]; // tous, manager ou rh : qui a le droit de lire le document
+  acces: string[]; // tous, manager ou rh : qui a le droit de lire le document (obligatoire)
 };
 
 export type Resultat = { id: string; document: string; titres: string[]; texte: string; score: number };
@@ -15,22 +15,23 @@ export type Resultat = { id: string; document: string; titres: string[]; texte: 
 // Les conditions SQL des filtres, à mettre dans le WHERE. Chaque valeur s'ajoute à valeurs et prend le numéro de
 // paramètre suivant : la recherche plein texte partage ces filtres avec la recherche vectorielle
 export function conditions(filtres: Filtres, valeurs: unknown[]): string[] {
+  if (!Array.isArray(filtres.acces) || filtres.acces.length === 0) throw new Error("Un niveau d'accès est obligatoire dans les filtres");
   const liste: string[] = [];
   const filtrer = (condition: (parametre: string) => string, valeur: unknown) => {
     valeurs.push(valeur);
     liste.push(condition(`$${valeurs.length}`));
   };
+  filtrer((p) => `acces = ANY(${p})`, filtres.acces);
   if (filtres.sites?.length) filtrer((p) => `sites && ${p}`, filtres.sites); // && : au moins un site en commun
   if (filtres.types?.length) filtrer((p) => `type = ANY(${p})`, filtres.types);
   if (filtres.langue) filtrer((p) => `langue = ${p}`, filtres.langue);
   // En vigueur à cette date : le document s'applique déjà, et aucun texte plus récent ne l'a encore remplacé
   if (filtres.enVigueurLe) filtrer((p) => `date_effet <= ${p} AND (date_fin IS NULL OR date_fin > ${p})`, filtres.enVigueurLe);
-  if (filtres.acces?.length) filtrer((p) => `acces = ANY(${p})`, filtres.acces);
   return liste;
 }
 
 // La requête SQL et ses valeurs. Le vecteur de la question est $1, chaque filtre ajoute une condition au WHERE
-export function requete(vecteur: number[], k: number, filtres: Filtres = {}) {
+export function requete(vecteur: number[], k: number, filtres: Filtres) {
   const valeurs: unknown[] = [pgvector.toSql(vecteur)];
   const liste = conditions(filtres, valeurs);
   const where = liste.length > 0 ? `WHERE ${liste.join(" AND ")}` : "";
@@ -42,7 +43,7 @@ export function requete(vecteur: number[], k: number, filtres: Filtres = {}) {
   return { sql, valeurs };
 }
 
-export async function chercher(base: Base, vecteur: number[], k = 5, filtres: Filtres = {}): Promise<Resultat[]> {
+export async function chercher(base: Base, vecteur: number[], k: number, filtres: Filtres): Promise<Resultat[]> {
   const { sql, valeurs } = requete(vecteur, k, filtres);
   const { rows } = await base.query<Resultat>(sql, valeurs);
   return rows;
