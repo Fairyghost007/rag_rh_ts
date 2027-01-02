@@ -76,7 +76,11 @@
     "eval:jeu": "tsx --env-file=.env src/outils/verifier-production.ts",
     "eval:taille": "tsx src/outils/dimensionner.ts",
     "eval:barriere": "tsx --env-file=.env src/outils/barriere.ts",
-    "eval:desaccords": "tsx src/outils/desaccords.ts"
+    "eval:desaccords": "tsx src/outils/desaccords.ts",
+    "observer": "tsx --env-file=.env src/outils/observer.ts",
+    "cache:mesurer": "tsx --env-file=.env src/outils/mesurer-cache.ts",
+    "index:etat": "tsx --env-file=.env src/outils/etat-index.ts",
+    "checklist": "tsx --env-file=.env src/outils/checklist.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.112",

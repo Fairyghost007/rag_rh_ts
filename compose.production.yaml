@@ -1,0 +1,82 @@
+# Rhéa en production (chapitre 15) : la base, les migrations/indexation, le serveur et le travailleur.
+# Avant : copier .env.production.example vers .env.production et écrire les secrets dans secrets/
+# (un fichier par secret, jamais versionné). Aucun port n'est publié : placez un reverse proxy devant le serveur.
+# Lancement : docker compose -f compose.production.yaml up -d --build
+# Arrêt : docker compose -f compose.production.yaml down
+name: rhea-production
+
+x-rhea: &rhea
+  build: .
+  env_file:
+    - .env.production
+  secrets:
+    - groq_api_key
+    - jina_api_key
+    - gemini_api_key
+    - postgres_password
+  volumes:
+    - corpus:/app/corpus:ro
+    - donnees:/app/donnees
+    - journal:/app/journal
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    shm_size: 1gb
+    environment:
+      POSTGRES_USER: rhea
+      POSTGRES_DB: ghoste
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rhea -d ghoste"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  migration:
+    <<: *rhea
+    command: ["node", "--env-file=.env", "src/outils/indexer.ts"]
+    restart: "no"
+
+  serveur:
+    <<: *rhea
+    command: ["node", "--env-file=.env", "src/outils/lancer-serveur.ts"]
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/sante').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  travailleur:
+    <<: *rhea
+    command: ["node", "--env-file=.env", "src/outils/travailleur.ts"]
+
+secrets:
+  groq_api_key:
+    file: secrets/groq_api_key.txt
+  jina_api_key:
+    file: secrets/jina_api_key.txt
+  gemini_api_key:
+    file: secrets/gemini_api_key.txt
+  postgres_password:
+    file: secrets/postgres_password.txt
+
+volumes:
+  pgdata:
+  corpus:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./corpus
+  donnees:
+  journal:

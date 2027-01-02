@@ -11,6 +11,8 @@ import { assemblerRhea, outilsDeRhea, PROMPT_AGENT } from "../agent/rhea.ts";
 import { sourcesCitees } from "../agent/sources.ts";
 import { lirePromptSysteme } from "../generation/systeme.ts";
 import { pourLeTerminal } from "../ingestion/secrets.ts";
+import { sante, limiteur } from "../charge/production.ts";
+import { enregistrerObservation } from "../observabilite/observations.ts";
 import { profilDuSalarie, type Profil } from "../recherche/droits.ts";
 import { avecTrace, Trace, type EvenementTrace } from "../trace/trace.ts";
 
@@ -53,7 +55,8 @@ export async function creerServeurRhea(pool: pg.Pool): Promise<http.Server> {
     if (req.method === "GET" && req.url === "/trace") {
       return void res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(PAGE_TRACE);
     }
-    if (req.method !== "POST" || req.url !== "/ask") return repondreJson(res, 404, { erreur: "inconnu : POST /ask, GET / ou GET /trace" });
+    if (req.method === "GET" && req.url === "/sante") return repondreJson(res, sante().statut === "dégradé" ? 503 : 200, sante());
+    if (req.method !== "POST" || req.url !== "/ask") return repondreJson(res, 404, { erreur: "inconnu : POST /ask, GET /, GET /trace ou GET /sante" });
     if (!req.headers["content-type"]?.startsWith("application/json")) {
       return repondreJson(res, 415, { erreur: "Content-Type: application/json attendu" });
     }
@@ -92,13 +95,21 @@ export async function creerServeurRhea(pool: pg.Pool): Promise<http.Server> {
     const ecrire = async (nom: string, donnees: unknown) => {
       if (!res.write(evenementSSE(nom, donnees))) await once(res, "drain", { signal: annulation.signal });
     };
+    let liberer: (() => void) | null = null;
+    try {
+      liberer = await limiteur.entrer();
+    } catch {
+      return repondreJson(res, 503, { erreur: "serveur surchargé : réessayez dans un instant" });
+    }
+    const debut = performance.now();
     const trace = new Trace((e: EvenementTrace) => void ecrire("trace", e).catch(() => {}));
+    let usageTotal = { entree: 0, enCache: 0, sortie: 0 };
+    const etapes: Etape[] = [];
+    let reponse = "";
     try {
       const agent = assemblerRhea(outils, { systeme: systeme.texte, matricule, confirmer: undefined });
       const contexte = { date: new Date().toLocaleDateString("sv-SE"), matricule, profil };
       const historique = demande.historique.map((e) => ({ question: e.question, reponse: e.reponse }));
-      const etapes: Etape[] = [];
-      let reponse = "";
       await avecTrace(trace, async () => {
         for await (const etape of agir(demande.question, agent, contexte, historique)) {
           if (annulation.signal.aborted) return;
@@ -118,11 +129,24 @@ export async function creerServeurRhea(pool: pg.Pool): Promise<http.Server> {
         if (e.type !== "reponse" || !e.usage) return t;
         return { entree: t.entree + e.usage.entree, enCache: t.enCache + e.usage.enCache, sortie: t.sortie + e.usage.sortie };
       }, { entree: 0, enCache: 0, sortie: 0 });
+      usageTotal = usage;
       await ecrire("fin", { usage, prompt: `v${systeme.version} ${systeme.empreinte}`, etapes: trace.etapes.length });
     } catch (erreur) {
       if (annulation.signal.aborted) return;
       console.error("Erreur pendant la réponse :", pourLeTerminal(erreur));
       await ecrire("erreur", { message: "Rhéa n'a pas pu terminer sa réponse. Réessayez dans un instant." }).catch(() => {});
+    } finally {
+      liberer?.();
+      // L'observation ne garde que des références, jamais le texte de la question ni de la réponse
+      const citations = etapes.flatMap((e) => (e.type === "resultat" ? (e.resultat.passages ?? []) : [])).length;
+      await enregistrerObservation(pool, {
+        question: demande.question, salarie: matricule, profil,
+        tokens_entree: usageTotal.entree, tokens_sortie: usageTotal.sortie,
+        sources: citations, sans_source: citations === 0, abstention: reponse === "",
+        secondes: Math.round(performance.now() - debut) / 1000,
+        etapes: trace.etapes.length,
+        etapes_detail: trace.etapes.map((e) => ({ nom: e.nom, duree_ms: e.duree_ms, statut: e.statut })),
+      }).catch((erreur) => console.error("Observation :", pourLeTerminal(erreur)));
     }
     res.end();
   });

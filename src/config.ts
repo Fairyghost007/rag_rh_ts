@@ -10,7 +10,9 @@ const Schema = z
     JUGE_MODEL: z.string().optional(), // le modèle du juge d'évaluation, chez Groq ; vide ou absent : LLM_MODEL
     GEMINI_API_KEY: z.string().optional(), // RAG géré : Gemini API File Search
     FILE_SEARCH_MODEL: z.string().default("gemini-3.5-flash-lite"),
-    VERIFICATION: z.enum(["oui", "non"]).default("non"), // vérification des affirmations avant la réponse (mesurée en Ch14) // le modèle Gemini qui utilise l'outil file_search
+    VERIFICATION: z.enum(["oui", "non"]).default("non"),
+    CACHE_SEMANTIQUE: z.enum(["oui", "non"]).default("non"), // cache sémantique (chapitre 15, mesuré avant activation)
+    CACHE_SEUIL: z.coerce.number().default(0.92), // similarité minimale pour réutiliser une réponse // vérification des affirmations avant la réponse (mesurée en Ch14) // le modèle Gemini qui utilise l'outil file_search
     EMBEDDING_PROVIDER: z.enum(["jina", "voyage"]).default("jina"),
     EMBEDDING_MODEL: z.string().min(1, "indiquez le modèle d'embedding"),
     GROQ_API_KEY: z.string().optional(),

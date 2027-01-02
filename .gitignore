@@ -11,3 +11,4 @@ journal/
 eval/production/resultats/
 eval/production/a-relire/
 eval/production/etiquettes*.json
+secrets/*.txt
