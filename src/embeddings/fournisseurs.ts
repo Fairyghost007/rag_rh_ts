@@ -1,6 +1,7 @@
 // Calculer des embeddings avec le fournisseur choisi dans .env : Jina ou Voyage.
 // Le reste du projet appelle seulement vectoriser(textes, usage), sans savoir quel fournisseur répond.
 import { config, type Config } from "../config.ts";
+import { apercu, etape, pluriel } from "../trace/trace.ts";
 import { avecReprises, parLots } from "./lots.ts";
 import { normaliser } from "./similarite.ts";
 
@@ -55,11 +56,17 @@ const APPELS = { jina: appelJina, voyage: appelVoyage };
 
 export function creerEmbedder(reglages: Reglages = config): Embedder {
   const appel = APPELS[reglages.EMBEDDING_PROVIDER](reglages);
-  return async (textes, usage) => {
-    // Jina et Voyage sont des API distantes : chaque lot est relancé après une erreur passagère
-    const vecteurs = await parLots(textes, TAILLE_LOT, (lot) => avecReprises(() => appel(lot, usage)));
-    return vecteurs.map(normaliser); // longueur 1 : ensuite, le produit scalaire suffit
-  };
+  const modele = { fournisseur: reglages.EMBEDDING_PROVIDER, modele: reglages.EMBEDDING_MODEL };
+  return (textes, usage) =>
+    etape("embedding", usage === "requete" ? "Vecteur de la requête" : "Vecteurs des documents", async () => {
+      // Jina et Voyage sont des API distantes : chaque lot est relancé après une erreur passagère
+      const vecteurs = await parLots(textes, TAILLE_LOT, (lot) => avecReprises(() => appel(lot, usage)));
+      return vecteurs.map(normaliser);
+    }, (vecteurs) => ({
+      resume: `${pluriel(vecteurs.length, "vecteur")} de ${vecteurs[0]?.length ?? 0} dimensions`,
+      modele,
+      details: { textes: textes.map((t) => apercu(t, 300)), dimensions: vecteurs[0]?.length ?? 0 },
+    }));
 }
 
 // L'embedder configuré dans .env, celui qu'utilise tout le projet

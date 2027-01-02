@@ -4,6 +4,7 @@
 import Groq from "groq-sdk";
 import { config } from "./config.ts";
 import { avecReprises } from "./repris.ts";
+import { apercu, etape } from "./trace/trace.ts";
 
 export { avecReprises };
 export type Usage = { entree: number; enCache: number; sortie: number; ecritCache?: number };
@@ -17,25 +18,31 @@ function appelGroq(modele: string): Llm {
   const client = new Groq({ apiKey: config.GROQ_API_KEY });
   const reflechit = modele.includes("gpt-oss");
   return async (debut, fin) => {
-    const reponse = await avecReprises(() =>
-      client.chat.completions.create({
-        model: modele,
-        max_completion_tokens: MAX_TOKENS,
-        temperature: 0, // un juge déterministe : la même réponse reçoit le même verdict
-        ...(reflechit ? { reasoning_effort: "low" as const } : {}),
-        messages: [{ role: "user", content: `${debut}\n\n${fin}` }],
-      }),
-    );
-    const usage = reponse.usage;
-    const enCache = usage?.prompt_tokens_details?.cached_tokens ?? 0;
-    return {
-      texte: reponse.choices[0]?.message.content ?? "",
-      usage: { entree: usage?.prompt_tokens ?? 0, enCache, sortie: usage?.completion_tokens ?? 0 },
-    };
+    return etape("appel-llm", "Appel au LLM", async () => {
+      const reponse = await avecReprises(() =>
+        client.chat.completions.create({
+          model: modele,
+          max_completion_tokens: MAX_TOKENS,
+          temperature: 0,
+          ...(reflechit ? { reasoning_effort: "low" as const } : {}),
+          messages: [{ role: "user", content: `${debut}\n\n${fin}` }],
+        }),
+      );
+      const usage = reponse.usage;
+      const enCache = usage?.prompt_tokens_details?.cached_tokens ?? 0;
+      return {
+        texte: reponse.choices[0]?.message.content ?? "",
+        usage: { entree: usage?.prompt_tokens ?? 0, enCache, sortie: usage?.completion_tokens ?? 0 },
+      };
+    }, (r) => ({
+      resume: `${r.usage.entree} tokens en entrée, ${r.usage.sortie} en sortie`,
+      usage: r.usage,
+      modele: { fournisseur: config.LLM_PROVIDER, modele },
+      details: { consigne: apercu(debut, 4000), message: apercu(fin, 4000), reponse: apercu(r.texte, 2000) },
+    }));
   };
 }
 
 const APPELS = { groq: appelGroq };
 
-// modele : celui de .env par défaut ; le juge d'évaluation peut en prendre un autre, chez Groq
 export const creerLlm = (modele = config.LLM_MODEL): Llm => APPELS[config.LLM_PROVIDER](modele);

@@ -7,6 +7,7 @@ import type { Usage } from "../llm.ts";
 import type { Echange } from "../recherche/conversation.ts";
 import type { AppelOutil, LlmAgent, Message } from "./llm-agent.ts";
 import { profilConnecte, type Profil } from "../recherche/droits.ts";
+import { apercu, enBref, etape, noter, pluriel, type Modele } from "../trace/trace.ts";
 import type { Contexte, Outil, ResultatOutil } from "./outil.ts";
 
 // Un tour : un appel au LLM. Au-delà de TOURS_MAX, la boucle s'arrête : un agent qui tourne en rond coûte sans rien rendre.
@@ -45,6 +46,7 @@ export type Recherche = "libre" | "office" | "secours";
 
 export type Agent = {
   llm: LlmAgent;
+  modele?: Modele; // le fournisseur et le modèle du LLM, pour la trace
   outils: Outil[];
   systeme: string;
   toursMax?: number;
@@ -195,10 +197,17 @@ export async function* agir(question: string, agent: Agent, contexte: Contexte, 
     const dernier = tour > 1 && (tour === toursMax || budgetEpuise);
     if (dernier) {
       messages.push({ role: "utilisateur", texte: DERNIER_TOUR });
+      noter("limite", "Dernier tour", { resume: budgetEpuise ? "budget de tokens épuisé" : "nombre de tours atteint", details: { tour } });
       yield { type: "limite", tour, raison: budgetEpuise ? "tokens" : "tours" };
     }
     // 2. Le LLM lit toute la conversation : la question, ses demandes précédentes et leurs résultats
-    const reponse = await agent.llm(systeme, messages, agent.outils, { sansOutil: dernier });
+    const reponse = await etape("appel-agent", `Tour ${tour} : décision de l'agent`,
+      () => agent.llm(systeme, messages, agent.outils, { sansOutil: dernier }),
+      (r) => ({
+        resume: r.appels.length ? `${pluriel(r.appels.length, "appel")} d'outil` : "réponse sans outil",
+        usage: r.usage, modele: agent.modele,
+        details: { appels: r.appels.map((a) => ({ nom: a.nom, arguments: a.arguments })), reponse: apercu(r.texte, 400) },
+      }));
     ajouter(usage, reponse.usage);
     // 3. La recherche de secours : au premier tour, le LLM a répondu sans appeler aucun outil. Sa réponse est écartée (ses
     // tokens sont dépensés) ; le code cherche, et le LLM répond au tour suivant avec les passages

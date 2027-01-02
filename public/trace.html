@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rhéa — trace d'une question</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1c2430; }
+    h1 { font-size: 1.4rem; }
+    form { display: flex; gap: .5rem; }
+    input { flex: 1; padding: .6rem; border: 1px solid #b8c2cc; border-radius: .4rem; }
+    button { padding: .6rem 1rem; border: 0; border-radius: .4rem; background: #1d4ed8; color: white; cursor: pointer; }
+    #etapes { padding-left: 1.2rem; list-style: none; }
+    #etapes li { border-left: 2px solid #dbe3ec; margin: .3rem 0; padding: .2rem .7rem; }
+    .nom { font-weight: 600; }
+    .duree, .statut { color: #617082; font-size: .85rem; }
+    .erreur { color: #b91c1c; }
+    details summary { cursor: pointer; }
+    pre { background: #f3f6fa; padding: .5rem; overflow-x: auto; font-size: .82rem; }
+    #reponse { background: #f0f7ff; border-radius: .4rem; padding: .7rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Rhéa — trace d'une question</h1>
+  <p>Chaque étape de la réponse, son temps, son modèle et ses tokens. <a href="/">Retour au chat</a></p>
+  <form id="formulaire">
+    <input id="question" placeholder="Votre question…" value="Combien de jours de télétravail ai-je par semaine ?" required>
+    <input id="matricule" value="K0101" style="flex:0 0 8rem" title="Matricule de la session locale">
+    <button>Poser</button>
+  </form>
+  <ul id="etapes"></ul>
+  <div id="reponse" hidden></div>
+<script>
+const etapes = new Map();
+const liste = document.getElementById("etapes");
+function element(balise, classe, texte) {
+  const e = document.createElement(balise);
+  if (classe) e.className = classe;
+  if (texte) e.textContent = texte;
+  return e;
+}
+function afficher(etape) {
+  const li = element("li", etape.statut === "erreur" ? "erreur" : "");
+  li.dataset.id = etape.id;
+  li.style.marginLeft = `${(etape.parent ?? 0) * 8}px`;
+  li.append(element("span", "nom", etape.titre ?? etape.nom), " ");
+  li.append(element("span", "duree", `${etape.duree_ms ?? 0} ms`));
+  if (etape.statut === "erreur") li.append(element("span", "statut", " ✗"));
+  if (etape.resume) li.append(element("div", "", etape.resume));
+  if (etape.modele) li.append(element("div", "statut", `${etape.modele.fournisseur} ${etape.modele.modele}`));
+  if (etape.details && Object.keys(etape.details).length) {
+    const d = element("details");
+    d.append(element("summary", "", "Détails"));
+    d.append(element("pre", "", JSON.stringify(etape.details, null, 2)));
+    li.append(d);
+  }
+  const cible = etape.parent ? etapes.get(etape.parent) : null;
+  (cible ? cible.querySelector(":scope > ul") ?? (() => { const u = element("ul"); cible.append(u); return u; })() : liste).append(li);
+  etapes.set(etape.id, li);
+}
+document.getElementById("formulaire").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  etapes.clear(); liste.replaceChildren();
+  const reponse = document.getElementById("reponse"); reponse.hidden = true; reponse.textContent = "";
+  const question = document.getElementById("question").value.trim();
+  const matricule = document.getElementById("matricule").value.trim();
+  const flux = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json", "X-Matricule": matricule },
+    body: JSON.stringify({ question }) });
+  if (!flux.ok) { reponse.hidden = false; reponse.textContent = `HTTP ${flux.status} : ${(await flux.json()).erreur}`; return; }
+  let tampon = "";
+  for await (const morceau of flux.body.pipeThrough(new TextDecoderStream())) {
+    tampon += morceau;
+    let fin;
+    while ((fin = tampon.indexOf("\n\n")) !== -1) {
+      const bloc = tampon.slice(0, fin); tampon = tampon.slice(fin + 2);
+      let nom = "", donnees = "";
+      for (const ligne of bloc.split("\n")) {
+        if (ligne.startsWith("event:")) nom = ligne.slice(6).trim();
+        else if (ligne.startsWith("data:")) donnees += ligne.slice(5).trim();
+      }
+      if (!donnees) continue;
+      const d = JSON.parse(donnees);
+      if (nom === "trace") afficher(d.etape);
+      else if (nom === "texte") { reponse.hidden = false; reponse.textContent = d.texte; }
+      else if (nom === "erreur") { reponse.hidden = false; reponse.textContent = `Erreur : ${d.message}`; }
+    }
+  }
+});
+</script>
+</body>
+</html>

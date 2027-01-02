@@ -24,7 +24,8 @@ import { lirePromptSysteme } from "../generation/systeme.ts";
 import { creerLlm } from "../llm.ts";
 import { condenser, type Echange } from "../recherche/conversation.ts";
 import { profilDeSession } from "../recherche/droits.ts";
-import { aujourdhui, trouverPassages } from "../recherche/passages.ts";
+import { aujourdhui } from "../recherche/passages.ts";
+import { assemblerRhea, outilsDeRhea } from "../agent/rhea.ts";
 import type { Resultat } from "../recherche/vectorielle.ts";
 
 const { values, positionals } = parseArgs({
@@ -53,17 +54,9 @@ if (!question || !/^\d{4}-\d{2}-\d{2}$/.test(values.date) || !Number.isInteger(t
 const systeme = await lirePromptSysteme(surFichiers ? "prompts/rhea-fichiers.md" : "prompts/rhea-agent.md");
 // Sur fichiers, les trois outils d'un agent de code remplacent la recherche de Rhéa
 const profil = await profilDeSession(pool, values.matricule);
-const recherches = surFichiers ? outilsFichiers(DOSSIER_TEXTES) : [chercherDocuments((requete, date) => trouverPassages(pool, requete, PASSAGES_DEMANDES, profil, date))];
-const outils = [
-  ...recherches,
-  consulterSolde(pool),
-  consulterProfil(pool),
-  consulterOrganigramme(pool),
-  interrogerSoldes(pool, creerLlm()),
-  calculerIndemniteKm(),
-  ouvrirTicket(pool),
-];
-const llmSimple = creerLlm(); // le LLM sans outils, pour condenser une question de suite
+const outils = surFichiers
+  ? [...outilsFichiers(DOSSIER_TEXTES), ...outilsDeRhea(pool).slice(1)]
+  : outilsDeRhea(pool);
 
 // La confirmation, dans le terminal : le salarié lit l'action et répond. Sans terminal (une commande lancée par un script),
 // personne ne peut répondre : l'action est refusée, sauf avec --oui
@@ -82,18 +75,14 @@ async function confirmer(_appel: AppelOutil, action: string): Promise<boolean> {
   return /^o(ui)?$/i.test(reponse.trim());
 }
 const agent = {
-  llm: creerLlmAgent(),
-  outils,
-  systeme: systeme.texte,
+  ...assemblerRhea(outils, {
+    systeme: systeme.texte,
+    matricule: values.matricule,
+    confirmer,
+    journaliser: journalJsonl(),
+  }),
   toursMax,
-  // La recherche imposée passe par chercher_documents : sur fichiers, le LLM décide seul
   recherche: (surFichiers ? "libre" : values.recherche) as Recherche,
-  condenser: (question: string, historique: Echange[]) => condenser(question, historique, llmSimple),
-  confirmer,
-  journaliser: journalJsonl(),
-  // Avec un salarié connecté, sa fiche de l'organigramme d'office (son manager, sa chaîne) : à « Qui est mon manager ? »,
-  // le LLM ne sait pas qui est le salarié, et rien ne garantit qu'il demande la fiche. Pour un collègue nommé, il décide
-  appelsDOffice: values.matricule ? [{ id: "organigramme-d-office", nom: "consulter_organigramme", arguments: { personne: null } }] : [],
 };
 
 const secondes = (ms: number) => (ms / 1000).toFixed(1);

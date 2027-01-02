@@ -1,0 +1,165 @@
+{
+  "date": "2027-01-01",
+  "nom": "essai-c14",
+  "prompt": "v5 42371a9e",
+  "modele": "groq openai/gpt-oss-120b",
+  "questions": 3,
+  "resultats": [
+    {
+      "id": "Q01",
+      "categorie": "couverte",
+      "question": "Combien de jours de télétravail ai-je par semaine ?",
+      "profil": "salarie",
+      "passages": [
+        {
+          "id": "FAQ-RH#2",
+          "document": "FAQ-RH",
+          "texte": "## Combien de jours de télétravail ai-je par semaine ?\n\nDepuis le 1er mars 2026, vous pouvez télétravailler jusqu'à trois jours par semaine, sur accord de votre manager (avenant n° 2 à l'accord télétravail, article 4). Avant cette date, la limite était de deux jours.",
+          "score": 0.8161617979858788
+        },
+        {
+          "id": "POL-TT-02#10",
+          "document": "POL-TT-02",
+          "texte": "## Article 4. Nombre de jours de télétravail\n\nÀ compter du 1er mars 2026, le salarié éligible peut télétravailler 3 jours par semaine au plus, sur accord de son manager.\n\nChaque équipe fixe avec son manager au moins un jour de présence commun par semaine, pendant lequel tous ses membres travaillent sur site. Ce jour ne peut pas être choisi comme jour de télétravail. Les autres jours de présence sont libres, dans la limite de 3 jours de télétravail par semaine.\n\nLe salarié déclare chaque semaine ses jours de télétravail dans l'espace RH, avant le début de la semaine concernée. Ces déclarations servent au calcul de l'indemnité prévue à l'article 7.\n\nLes jours de télétravail non utilisés ne sont pas reportables d'une semaine sur l'autre. Pour une réunion, une formation ou une nécessité de service, le manager peut demander la présence du salarié un jour de télétravail, en le prévenant au moins 48 heures à l'avance. Ce jour peut être reporté dans la même semaine, en accord avec le manager.",
+          "score": 0.662961523179831
+        },
+        {
+          "id": "INT-ERGONOMIE#1",
+          "document": "INT-ERGONOMIE",
+          "texte": "# Bien s'installer en télétravail\n\nMis à jour le 2 mars 2026\n\nDepuis le 1er mars 2026, vous pouvez télétravailler jusqu'à trois jours par semaine, sur accord de votre manager (avenant n° 2 à l'accord télétravail, POL-TT-02, article 4). Plus de jours à domicile, c'est aussi plus d'heures devant l'écran : voici comment installer un poste confortable et comment Kalyo vous aide à vous équiper.",
+          "score": 0.7399237465949413
+        },
+        {
+          "id": "POL-TT-02#2",
+          "document": "POL-TT-02",
+          "texte": "## Préambule\n\nLe télétravail régulier est organisé chez Kalyo par l'accord d'entreprise relatif au télétravail signé le 15 décembre 2023 (POL-TT-01), entré en vigueur le 1er janvier 2024. Cet accord a été modifié une première fois par l'avenant n° 1 du 3 juin 2024, qui a seulement simplifié la procédure de demande : la demande est depuis validée directement par le manager dans l'espace RH, sans avenant au contrat de travail.\n\nLes bilans de la commission de suivi en 2024 et en 2025 ont montré que le télétravail fonctionne bien sur les deux sites, sans effet négatif sur le service rendu aux clients. Lors de l'enquête interne d'octobre 2025, une large majorité des salariés a demandé un jour de télétravail de plus par semaine, et signalé que l'indemnité et la participation à l'achat d'un siège ne couvraient plus leurs frais réels. Les parties ont donc décidé de faire évoluer le nombre de jours, l'équipement et l'indemnité, tout en maintenant un jour de présence commun par équipe.",
+          "score": 0.6798944068018065
+        },
+        {
+          "id": "POL-TTG-01#3",
+          "document": "POL-TTG-01",
+          "texte": "## Combien de jours de télétravail ?\n\nDepuis le 1er mars 2026, vous pouvez télétravailler jusqu'à 3 jours par semaine, sur accord de votre manager (avenant n° 2, article 4). Avant cette date, la limite était de 2 jours par semaine.\n\nChaque équipe fixe avec son manager au moins un jour de présence commun sur site par semaine, par exemple le mardi. Ce jour ne peut pas être un jour de télétravail : il sert aux réunions d'équipe et à l'accueil des nouveaux arrivants. Les autres jours de présence sont libres, dans la limite de 3 jours de télétravail par semaine.\n\nLes jours de télétravail non utilisés une semaine ne se reportent pas sur la semaine suivante.",
+          "score": 0.6603953247909031
+        },
+        {
+          "id": "FAQ-RH#3",
+          "document": "FAQ-RH",
+          "texte": "## Dois-je venir sur site certains jours fixes ?\n\nOui. Chaque équipe fixe avec son manager au moins un jour de présence commun par semaine. Les autres jours de présence sont libres, dans la limite de trois jours de télétravail par semaine.",
+          "score": 0.6407713890075866
+        }
+      ],
+      "reponse": "Vous pouvez télétravailler jusqu’à trois jours par semaine, sur accord de votre manager, depuis le 1 er mars 2026 [FAQ-RH#2][POL‑TT‑02#10]. Chaque équipe doit toutefois fixer un jour de présence commun sur site, qui ne peut pas être choisi comme jour de télétravail [FAQ-RH#3]. Vous devez déclarer vos jours chaque semaine dans l’espace RH avant le début de la semaine concernée.",
+      "outils": [
+        "chercher_documents"
+      ],
+      "tokens": 5040,
+      "secondes": 2.5,
+      "verdict": {
+        "reussie": null,
+        "raison": "non jugé"
+      }
+    },
+    {
+      "id": "Q02",
+      "categorie": "couverte",
+      "question": "Combien de jours de télétravail ai-je par semaine ?",
+      "profil": "salarie",
+      "passages": [
+        {
+          "id": "POL-TT-01#8",
+          "document": "POL-TT-01",
+          "texte": "## Article 4. Nombre de jours de télétravail\n\nLe salarié éligible peut télétravailler 2 jours par semaine au plus. Les jours de télétravail sont fixés avec le manager et déclarés dans l'espace RH.\n\nChaque équipe fixe avec son manager un jour de présence commun par semaine, pendant lequel tous ses membres travaillent sur site. Ce jour ne peut pas être choisi comme jour de télétravail.\n\nLes jours de télétravail non utilisés ne sont pas reportables d'une semaine sur l'autre. Pour une réunion, une formation ou une nécessité de service, le manager peut demander la présence du salarié un jour de télétravail, en le prévenant au moins 48 heures à l'avance. Ce jour peut être reporté dans la même semaine, en accord avec le manager.",
+          "score": 0.64062535995615
+        },
+        {
+          "id": "POL-TT-01#11",
+          "document": "POL-TT-01",
+          "texte": "## Article 7. Indemnité de télétravail\n\nPour couvrir les frais liés au travail à domicile (électricité, chauffage, connexion internet), Kalyo verse une indemnité forfaitaire de 2 € par jour de télétravail, dans la limite de 20 € par mois.\n\nL'indemnité est calculée à partir des jours de télétravail déclarés dans l'espace RH et versée avec la paie du mois suivant. Aucun autre remboursement de ces frais ne peut être demandé.\n\nLes jours de télétravail ouvrent droit aux titres-restaurant dans les mêmes conditions que les jours travaillés sur site.",
+          "score": 0.6383328868946018
+        },
+        {
+          "id": "POL-TT-01#3",
+          "document": "POL-TT-01",
+          "texte": "## Article 1. Objet et champ d'application\n\nLe présent accord définit les conditions dans lesquelles les salariés de Kalyo peuvent exercer tout ou partie de leur activité en télétravail régulier, depuis un lieu autre que les locaux de l'entreprise, à l'aide des outils numériques fournis par Kalyo.\n\nIl s'applique à l'ensemble des salariés de Kalyo, sur les sites de Lyon et de Nantes, qu'ils soient en contrat à durée indéterminée ou déterminée, à temps plein ou à temps partiel. Les stagiaires et les alternants ne relèvent pas du présent accord : leurs modalités de télétravail éventuelles sont fixées dans leur convention de stage ou leur contrat.\n\nLe télétravail occasionnel, lié à une circonstance exceptionnelle (grève des transports, intempéries, épisode de pollution), peut être accordé par le manager au cas par cas, en dehors des règles de l'article 4.",
+          "score": 0.6110559337701935
+        },
+        {
+          "id": "POL-TT-01#2",
+          "document": "POL-TT-01",
+          "texte": "## Préambule\n\nDepuis 2020, le télétravail s'est largement développé chez Kalyo, d'abord de façon exceptionnelle, puis dans le cadre d'une charte provisoire adoptée par la direction. Les salariés des sites de Lyon et de Nantes, comme leurs managers, ont exprimé le souhait de disposer de règles stables, identiques sur les deux sites et connues de tous.\n\nLe présent accord a pour but d'organiser le télétravail régulier de manière équitable, de préserver la vie d'équipe et la qualité du service rendu aux clients, et de protéger la santé des salariés. Il s'inscrit dans le cadre des dispositions légales et de la convention collective des bureaux d'études techniques (Syntec) applicable à Kalyo. Il remplace la charte provisoire, qui cesse de s'appliquer à sa date d'entrée en vigueur.\n\nLe télétravail repose sur le volontariat du salarié et sur l'accord de son manager. Il ne modifie ni la durée du travail, ni la charge de travail, ni les droits individuels et collectifs du salarié, qui restent les mêmes que ceux des salariés travaillant sur site.",
+          "score": 0.610234980860212
+        },
+        {
+          "id": "POL-TT-01#6",
+          "document": "POL-TT-01",
+          "texte": "### 3.2 Période d'adaptation\n\nLe télétravail débute par une période d'adaptation de 2 mois. Pendant cette période, le salarié comme le manager peuvent y mettre fin par écrit, en respectant un délai de prévenance d'une semaine.",
+          "score": 0.45707301328825634
+        }
+      ],
+      "reponse": "Vous pouvez télétravailler jusqu’à **2 jours par semaine**, les jours étant fixés avec votre manager et déclarés dans l’espace RH [POL‑TT‑01#8].",
+      "outils": [
+        "chercher_documents"
+      ],
+      "tokens": 4906,
+      "secondes": 1.8,
+      "verdict": {
+        "reussie": null,
+        "raison": "non jugé"
+      }
+    },
+    {
+      "id": "Q03",
+      "categorie": "couverte",
+      "question": "How many days can I work from home?",
+      "profil": "salarie",
+      "passages": [
+        {
+          "id": "POL-TT-02#10",
+          "document": "POL-TT-02",
+          "texte": "## Article 4. Nombre de jours de télétravail\n\nÀ compter du 1er mars 2026, le salarié éligible peut télétravailler 3 jours par semaine au plus, sur accord de son manager.\n\nChaque équipe fixe avec son manager au moins un jour de présence commun par semaine, pendant lequel tous ses membres travaillent sur site. Ce jour ne peut pas être choisi comme jour de télétravail. Les autres jours de présence sont libres, dans la limite de 3 jours de télétravail par semaine.\n\nLe salarié déclare chaque semaine ses jours de télétravail dans l'espace RH, avant le début de la semaine concernée. Ces déclarations servent au calcul de l'indemnité prévue à l'article 7.\n\nLes jours de télétravail non utilisés ne sont pas reportables d'une semaine sur l'autre. Pour une réunion, une formation ou une nécessité de service, le manager peut demander la présence du salarié un jour de télétravail, en le prévenant au moins 48 heures à l'avance. Ce jour peut être reporté dans la même semaine, en accord avec le manager.",
+          "score": 0.6658260027066483
+        },
+        {
+          "id": "FAQ-RH#2",
+          "document": "FAQ-RH",
+          "texte": "## Combien de jours de télétravail ai-je par semaine ?\n\nDepuis le 1er mars 2026, vous pouvez télétravailler jusqu'à trois jours par semaine, sur accord de votre manager (avenant n° 2 à l'accord télétravail, article 4). Avant cette date, la limite était de deux jours.",
+          "score": 0.8323925285690307
+        },
+        {
+          "id": "POL-TTG-01#3",
+          "document": "POL-TTG-01",
+          "texte": "## Combien de jours de télétravail ?\n\nDepuis le 1er mars 2026, vous pouvez télétravailler jusqu'à 3 jours par semaine, sur accord de votre manager (avenant n° 2, article 4). Avant cette date, la limite était de 2 jours par semaine.\n\nChaque équipe fixe avec son manager au moins un jour de présence commun sur site par semaine, par exemple le mardi. Ce jour ne peut pas être un jour de télétravail : il sert aux réunions d'équipe et à l'accueil des nouveaux arrivants. Les autres jours de présence sont libres, dans la limite de 3 jours de télétravail par semaine.\n\nLes jours de télétravail non utilisés une semaine ne se reportent pas sur la semaine suivante.",
+          "score": 0.6824977412072788
+        },
+        {
+          "id": "INT-ERGONOMIE#1",
+          "document": "INT-ERGONOMIE",
+          "texte": "# Bien s'installer en télétravail\n\nMis à jour le 2 mars 2026\n\nDepuis le 1er mars 2026, vous pouvez télétravailler jusqu'à trois jours par semaine, sur accord de votre manager (avenant n° 2 à l'accord télétravail, POL-TT-02, article 4). Plus de jours à domicile, c'est aussi plus d'heures devant l'écran : voici comment installer un poste confortable et comment Kalyo vous aide à vous équiper.",
+          "score": 0.748916670615476
+        },
+        {
+          "id": "POL-TT-02#2",
+          "document": "POL-TT-02",
+          "texte": "## Préambule\n\nLe télétravail régulier est organisé chez Kalyo par l'accord d'entreprise relatif au télétravail signé le 15 décembre 2023 (POL-TT-01), entré en vigueur le 1er janvier 2024. Cet accord a été modifié une première fois par l'avenant n° 1 du 3 juin 2024, qui a seulement simplifié la procédure de demande : la demande est depuis validée directement par le manager dans l'espace RH, sans avenant au contrat de travail.\n\nLes bilans de la commission de suivi en 2024 et en 2025 ont montré que le télétravail fonctionne bien sur les deux sites, sans effet négatif sur le service rendu aux clients. Lors de l'enquête interne d'octobre 2025, une large majorité des salariés a demandé un jour de télétravail de plus par semaine, et signalé que l'indemnité et la participation à l'achat d'un siège ne couvraient plus leurs frais réels. Les parties ont donc décidé de faire évoluer le nombre de jours, l'équipement et l'indemnité, tout en maintenant un jour de présence commun par équipe.",
+          "score": 0.6480102715504493
+        },
+        {
+          "id": "FAQ-RH#3",
+          "document": "FAQ-RH",
+          "texte": "## Dois-je venir sur site certains jours fixes ?\n\nOui. Chaque équipe fixe avec son manager au moins un jour de présence commun par semaine. Les autres jours de présence sont libres, dans la limite de trois jours de télétravail par semaine.",
+          "score": 0.6310302551442852
+        }
+      ],
+      "reponse": "Vous pouvez télétravailler jusqu’à trois jours par semaine, sur accord de votre manager, à condition que chaque équipe conserve au moins un jour de présence commun sur site [POL‑TT‑02#10][FAQ‑RH#2]. Avant le 1 er mars 2026 la limite était de deux jours par semaine. Vous devez déclarer vos jours chaque semaine dans l’espace RH.",
+      "outils": [
+        "chercher_documents"
+      ],
+      "tokens": 5783,
+      "secondes": 28.6,
+      "verdict": {
+        "reussie": null,
+        "raison": "non jugé"
+      }
+    }
+  ]
+}

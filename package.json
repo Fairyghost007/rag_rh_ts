@@ -69,7 +69,14 @@
     "scans": "tsx --env-file=.env src/outils/scans.ts",
     "note-de-frais": "tsx --env-file=.env src/outils/note-de-frais.ts",
     "effacer": "tsx --env-file=.env src/outils/effacer.ts",
-    "eval:attaques": "tsx --env-file=.env src/outils/attaquer.ts"
+    "eval:attaques": "tsx --env-file=.env src/outils/attaquer.ts",
+    "travailleur": "tsx src/outils/travailleur.ts",
+    "tache": "tsx --env-file=.env src/outils/tache.ts",
+    "eval:production": "tsx --env-file=.env src/outils/evaluer-production.ts",
+    "eval:jeu": "tsx --env-file=.env src/outils/verifier-production.ts",
+    "eval:taille": "tsx src/outils/dimensionner.ts",
+    "eval:barriere": "tsx --env-file=.env src/outils/barriere.ts",
+    "eval:desaccords": "tsx src/outils/desaccords.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.112",
