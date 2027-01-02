@@ -7,3 +7,7 @@ eval/candidates.json
 eval/traces/
 donnees/store-gemini.json
 journal/
+
+eval/production/resultats/
+eval/production/a-relire/
+eval/production/etiquettes*.json
