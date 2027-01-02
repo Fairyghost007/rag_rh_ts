@@ -26,12 +26,18 @@ jobs:
       EMBEDDING_PROVIDER: jina
       EMBEDDING_MODEL: jina-embeddings-v3
       JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+      # Aucun appel Groq dans ce job (--sans-llm) : la configuration exige une valeur non vide,
+      # un identifiant jetable suffit, sans aucun secret du dépôt.
+      GROQ_API_KEY: ci-placeholder
       POSTGRES_USER: ci
       POSTGRES_PASSWORD: ci
       POSTGRES_DB: ghoste
       DATABASE_URL: postgresql://ci:ci@localhost:5433/ghoste
     steps:
       - uses: actions/checkout@v4
+      # Les scripts npm utilisent node --env-file=.env : un fichier vide suffit en CI,
+      # les variables d'environnement du job prenant le pas sur son contenu.
+      - run: touch .env
       - uses: actions/setup-node@v4
         with:
           node-version: 22
