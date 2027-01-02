@@ -1,0 +1,8 @@
+{
+  "domaine": "kalyo.example",
+  "groupes": {
+    "salarie": "salaries@kalyo.example",
+    "manager": "managers@kalyo.example",
+    "rh": "rh@kalyo.example"
+  }
+}

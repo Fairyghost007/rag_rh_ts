@@ -12,3 +12,8 @@ eval/production/resultats/
 eval/production/a-relire/
 eval/production/etiquettes*.json
 secrets/*.txt
+
+corpus/drive/
+donnees/drive.json
+donnees/gmail.json
+donnees/retours-gmail.json

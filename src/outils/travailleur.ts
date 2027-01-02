@@ -37,6 +37,9 @@ async function faire(tache: Tache): Promise<void> {
       await executerCommande(["node_modules/.bin/tsx", "src/outils/ingest.ts"]);
       await executerCommande(["node_modules/.bin/tsx", "src/outils/decouper.ts"]);
       await executerCommande(["node_modules/.bin/tsx", "src/outils/indexer.ts"]);
+    } else if (tache.nom === "drive" || tache.nom === "gmail") {
+      await executerCommande(["node_modules/.bin/tsx", "src/outils/drive.ts", "suivre"]);
+      await executerCommande(["node_modules/.bin/tsx", "src/outils/gmail.ts", "preparer"]);
     } else {
       await executerCommande(commandeDe(tache));
     }

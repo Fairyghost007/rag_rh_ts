@@ -36,7 +36,7 @@ test("une page enregistrée deux fois, avec un autre menu, a la même empreinte 
 });
 
 test("tout le corpus se charge : 16 PDF, 15 pages, la FAQ, 95 tickets et la note de service scannée, sans doublon", async () => {
-  const documents = (await Promise.all((await listerFichiers()).map(charger))).flat();
+  const documents = (await Promise.all((await listerFichiers()).filter((f) => !f.startsWith("corpus/drive/")).map(charger))).flat();
   assert.equal(documents.length, 16 + 15 + 1 + 95 + 1);
   assert.equal(dedoublonner(documents).doublons.length, 0);
   const frais = documents.find((d) => d.id === "POL-NF-01")!;

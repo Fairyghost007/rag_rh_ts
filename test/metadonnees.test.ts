@@ -34,7 +34,7 @@ test("la langue d'un ticket est détectée", () => {
 });
 
 test("tout le corpus a des métadonnées valides, et l'accord de 2023 sait qu'il est remplacé", async () => {
-  const documents = (await Promise.all((await listerFichiers()).map(charger))).flat();
+  const documents = (await Promise.all((await listerFichiers()).filter((f) => !f.startsWith("corpus/drive/")).map(charger))).flat();
   lierVersions(documents);
   const parId = new Map(documents.map((d) => [d.id, d]));
   assert.equal(parId.size, documents.length); // aucun identifiant en double

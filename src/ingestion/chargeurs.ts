@@ -11,7 +11,7 @@ import { chargerTickets, texteDuTicket } from "./tickets.ts";
 
 // Les dossiers du corpus à indexer. Les soldes de congés, en SQL, ne sont pas du texte à indexer. Dans scans, npm run
 // scans écrit, à côté de chaque image, sa transcription en Markdown (les images elles-mêmes ne sont pas lues ici)
-const DOSSIERS = ["politiques", "accords", "managers", "groupe", "intranet", "faq", "tickets", "scans"];
+const DOSSIERS = ["politiques", "accords", "managers", "groupe", "intranet", "faq", "tickets", "scans", "drive"];
 const FORMATS = [".pdf", ".html", ".md", ".json"];
 
 export async function listerFichiers(racine = "corpus"): Promise<string[]> {
@@ -19,7 +19,7 @@ export async function listerFichiers(racine = "corpus"): Promise<string[]> {
   for (const dossier of DOSSIERS) {
     // Un corpus sans document scanné n'a pas de dossier scans ; les autres dossiers, eux, sont obligatoires
     const noms = await readdir(join(racine, dossier)).catch((erreur) => {
-      if (dossier === "scans" && erreur.code === "ENOENT") return [];
+      if ((dossier === "scans" || dossier === "drive") && erreur.code === "ENOENT") return [];
       throw erreur;
     });
     for (const nom of noms.sort()) {

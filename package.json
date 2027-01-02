@@ -80,7 +80,12 @@
     "observer": "tsx --env-file=.env src/outils/observer.ts",
     "cache:mesurer": "tsx --env-file=.env src/outils/mesurer-cache.ts",
     "index:etat": "tsx --env-file=.env src/outils/etat-index.ts",
-    "checklist": "tsx --env-file=.env src/outils/checklist.ts"
+    "checklist": "tsx --env-file=.env src/outils/checklist.ts",
+    "drive": "tsx --env-file=.env src/outils/drive.ts",
+    "drive:faux": "tsx src/outils/drive-faux.ts",
+    "gmail": "tsx --env-file=.env src/outils/gmail.ts",
+    "gmail:faux": "tsx src/outils/gmail-faux.ts",
+    "retours": "tsx src/outils/retours.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.112",
